@@ -217,6 +217,9 @@ def load_settings(*, env: Mapping[str, str] | None = None, project_root: Path = 
     for key in ("static_dir", "data_dir", "log_dir", "eval_dir"):
         p = Path(values[key])
         values[key] = p if p.is_absolute() else project_root / p
+    prefix = values["embedding_query_prefix"]
+    if prefix and not prefix[-1].isspace():  # .env / TOML values lose their trailing space: "...passages:" + query would be glued together
+        values["embedding_query_prefix"] = prefix + " "
     for key in ("arm", "log_level"):
         values[key] = values[key].upper()
     for key in ("embedding_backend", "reranker_backend", "vector_backend"):

@@ -6,7 +6,7 @@ from typing import Any
 
 from pkb.models import Passage
 
-PROMPT_VERSION = "answer-v1"
+PROMPT_VERSION = "answer-v2"
 JUDGE_VERSION = "judge-v1"
 
 ANSWER_SCHEMA: dict[str, Any] = {
@@ -24,7 +24,7 @@ SYSTEM_PROMPT = """You answer questions about the user's own documents using ONL
 
 Rules:
 1. Every factual sentence of your answer must end with the number(s) of the passage(s) that support it, written like [S1] or [S2][S3]. Use only passage numbers that exist.
-2. Use no outside knowledge. Do not mention file names, page numbers or quotations; the program shows the sources. Passages marked with the same document label (D1, D2, ...) come from the same document; you may say "one document" / "another document".
+2. Use no outside knowledge. Do not write file names, page numbers or quotations in your answer; the program shows the sources. The file name and page in each passage's header are there only to help you tell documents and pages apart (for example which semester or year a document covers). Passages marked with the same document label (D1, D2, ...) come from the same document; you may say "one document" / "another document".
 3. If the passages do not contain the information needed to answer, set status to "insufficient", say briefly what is missing, and do not guess.
 4. If passages from different documents give conflicting information about the same question (different values, or an older and a newer statement), set status to "conflict", state each version with its own citation, and describe the disagreement in "conflict". If a document date is shown, say which source is newer.
 5. Otherwise set status to "answered". Be concise: one to four sentences unless the question needs more.
@@ -48,7 +48,9 @@ def format_context(passages: list[Passage]) -> str:
     labels = document_labels(passages)
     blocks = []
     for i, p in enumerate(passages, start=1):
-        meta = [f"document {labels[p.document_id]}"]
+        meta = [f"document {labels[p.document_id]}, file '{p.document_name}'"]
+        if p.page:
+            meta.append(f"page {p.page}")
         if p.doc_date:
             meta.append(f"dated {p.doc_date}")
         if p.heading:

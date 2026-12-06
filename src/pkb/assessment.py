@@ -9,7 +9,12 @@ Verdict: `insufficient` if relevance < t_low or coverage < c_low; `sufficient` i
 otherwise `weak` (answer, but the prompt asks the model to state what is not covered).
 
 Thresholds are NOT hand-picked: `calibrate()` fits them on the labelled dev split (see evaluation/calibrate.py). Without a
-calibration file, conservative defaults are used and every response says so."""
+calibration file, conservative defaults are used and every response says so.
+
+Uncalibrated, the relevance score is only informative: cross-encoder probabilities are not on a fixed scale (a model trained on web
+search can score every passage of a grade card or a resume near zero), so with the default thresholds only the lexical coverage
+test may refuse a question outright; low relevance just downgrades the verdict to `weak` (the model is then told the evidence may
+be incomplete). Calibrated thresholds apply in full."""
 
 from __future__ import annotations
 
@@ -19,10 +24,16 @@ from pathlib import Path
 from typing import Any
 
 from pkb.models import Passage
-from pkb.textutil import content_terms
+from pkb.textutil import _META_STEMS, content_terms, expand_abbreviations, stem
 
-ASSESSOR_VERSION = "assess-v1"
+ASSESSOR_VERSION = "assess-v2"
 COVERAGE_PASSAGES = 3
+
+# Words that describe the TASK ("summarise", "compare", "my newest document") rather than content that has to be found in a
+# passage. They must not count against coverage, or every meta-question looks unsupported. Kept deliberately short: words such as
+# "much" or "many" DO carry information for the refusal calibration.
+_TASK_WORDS = frozenset("""summarise summarize summary overview compare comparison newest latest oldest recent main point points""".split())
+_IGNORED_STEMS = _META_STEMS | {stem(w) for w in _TASK_WORDS}
 
 
 @dataclass
@@ -80,7 +91,7 @@ def passage_relevance(p: Passage, *, rrf_k: int = 60) -> float:
 
 
 def term_coverage(question: str, passages: list[Passage], n: int = COVERAGE_PASSAGES) -> float:
-    q = set(content_terms(question))
+    q = {t for t in content_terms(expand_abbreviations(question)) if t not in _IGNORED_STEMS}
     if not q:
         return 1.0
     have: set[str] = set()
@@ -90,7 +101,7 @@ def term_coverage(question: str, passages: list[Passage], n: int = COVERAGE_PASS
 
 
 def features(question: str, passages: list[Passage]) -> dict[str, float]:
-    rel = [passage_relevance(p) for p in passages]
+    rel = sorted((passage_relevance(p) for p in passages), reverse=True)  # best passage, whatever its position in the list
     return {"relevance": rel[0] if rel else 0.0, "coverage": term_coverage(question, passages) if passages else 0.0,
             "margin": (rel[0] - rel[1]) if len(rel) > 1 else (rel[0] if rel else 0.0)}
 
@@ -101,7 +112,8 @@ def assess(question: str, passages: list[Passage], th: Thresholds) -> Assessment
     if not passages:
         verdict, reasons = "insufficient", ["no passages were retrieved"]
     else:
-        if f["relevance"] < th.t_low:
+        low_relevance = f["relevance"] < th.t_low
+        if low_relevance and th.calibrated:
             reasons.append(f"best passage relevance {f['relevance']:.2f} is below {th.t_low:.2f}")
         if f["coverage"] < th.c_low:
             reasons.append(f"only {f['coverage']:.0%} of the question's terms appear in the top passages (minimum {th.c_low:.0%})")
@@ -111,6 +123,7 @@ def assess(question: str, passages: list[Passage], th: Thresholds) -> Assessment
             verdict = "sufficient"
         else:
             verdict = "weak"
-            reasons.append("evidence is present but below the level of well-supported questions")
+            reasons.append("low relevance score (not calibrated, so not used to refuse)" if low_relevance else
+                           "evidence is present but below the level of well-supported questions")
     return Assessment(verdict=verdict, relevance=round(f["relevance"], 4), coverage=round(f["coverage"], 4), margin=round(f["margin"], 4),
                       reasons=reasons, thresholds={k: getattr(th, k) for k in ("t_low", "t_high", "c_low", "c_high")}, calibrated=th.calibrated)

@@ -37,6 +37,23 @@ def chunk_id(document_id: str, version: int, idx: int) -> str:
     return f"{document_id}:v{version}:{idx:04d}"
 
 
+def display_name(name: str) -> str:
+    """The name shown in the library: the uploaded file's own name (spaces, brackets and accents kept), minus any path and control characters."""
+    base = "".join(ch for ch in Path(name.replace(chr(92), "/")).name if ch.isprintable()).strip()
+    if len(base) > 200:  # keep the extension: the file type is read from it
+        stem, dot, ext = base.rpartition(".")
+        base = f"{stem[:199 - len(ext)]}.{ext}" if dot and 0 < len(ext) <= 8 else base[:200]
+    return base or "file"
+
+
+def embedding_text(document_name: str, d) -> str:
+    """What the embedder sees for a chunk: the document's name and page in front of the text, so that "1st year" or "2024 resume"
+    in a question can match a chunk that never repeats them (a grade-card page says "SEMESTER:1" but not which year's file it is)."""
+    where = Path(document_name).stem + (f", page {d.page_start}" if d.page_start else "")
+    parts = [where] + ([d.heading] if d.heading else []) + [d.text]
+    return "\n".join(parts)
+
+
 def safe_filename(name: str) -> str:
     base = Path(name).name
     base = re.sub(r"[^A-Za-z0-9._ -]+", "_", base).strip(" .") or "file"
@@ -92,9 +109,9 @@ class IngestionService:
         dup = self.db.find_by_hash(sha)
         if dup:
             raise DuplicateDocument(f"'{dup['name']}' already contains exactly this file.", dup["document_id"])
-        doc = self.db.create_document(name=safe_filename(filename), file_type=file_type, collection_id=collection_id, tags=tags, doc_date=doc_date)
+        doc = self.db.create_document(name=display_name(filename), file_type=file_type, collection_id=collection_id, tags=tags, doc_date=doc_date)
         try:
-            ver = self.db.create_version(document_id=doc["id"], filename=safe_filename(filename), sha256=sha, size_bytes=len(data), stored_path=None)
+            ver = self.db.create_version(document_id=doc["id"], filename=display_name(filename), sha256=sha, size_bytes=len(data), stored_path=None)
             path = self._store_file(doc["id"], ver["version"], filename, data)
             self.db.update_version(doc["id"], ver["version"], stored_path=str(path))
         except Exception:
@@ -113,7 +130,7 @@ class IngestionService:
             raise DuplicateDocument(
                 "This file is identical to the current version." if dup["document_id"] == document_id
                 else f"'{dup['name']}' already contains exactly this file.", dup["document_id"])
-        ver = self.db.create_version(document_id=document_id, filename=safe_filename(filename), sha256=sha, size_bytes=len(data), stored_path=None)
+        ver = self.db.create_version(document_id=document_id, filename=display_name(filename), sha256=sha, size_bytes=len(data), stored_path=None)
         path = self._store_file(document_id, ver["version"], filename, data)
         self.db.update_version(document_id, ver["version"], stored_path=str(path))
         self.db.update_document(document_id, status="queued", last_error=None)  # file_type changes at the swap

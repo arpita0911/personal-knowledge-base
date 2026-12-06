@@ -11,7 +11,6 @@ import { isBusy } from './lib/status.ts'
 import { applyTheme, readTheme, toggled } from './lib/theme.ts'
 import type { Theme } from './lib/theme.ts'
 import { AskView } from './views/AskView.tsx'
-import { EvaluationView } from './views/EvaluationView.tsx'
 import { LibraryView } from './views/LibraryView.tsx'
 
 const POLL_MS = 1500
@@ -139,7 +138,6 @@ export default function App() {
         <div hidden={view !== 'ask'}>
           <AskView docs={docs} collections={collections} activeCollection={activeCollection} settings={settings} />
         </div>
-        <div hidden={view !== 'evaluation'}>{view === 'evaluation' ? <EvaluationView /> : null}</div>
       </main>
       <Toasts items={toasts} onDismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
     </div>

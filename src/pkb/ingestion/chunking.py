@@ -8,9 +8,14 @@ from dataclasses import dataclass
 
 from pkb.models import ChunkDraft, Section
 
-CHUNKER_VERSION = "chunk-v1"
+CHUNKER_VERSION = "chunk-v2"
 _SENTENCE = re.compile(r".+?(?:(?<=[.!?])[\"')\]]*(?=\s|$)|$)", re.S)
 MIN_SECTION_CHARS = 20
+
+
+# A full stop after one of these does not end a sentence ("Environ. Sustainability", "B.Tech (Hons.) CSE", "Dr. Rao").
+_ABBREV = frozenset("""hons environ dr mr mrs ms prof sr jr st vs etc eg ie no nos fig figs approx dept univ inc ltd co ph pvt govt asst assoc
+mgmt engg sci tech jan feb mar apr jun jul aug sep sept oct nov dec""".split())
 
 
 @dataclass(frozen=True)
@@ -18,6 +23,8 @@ class ChunkParams:
     chunk_chars: int = 900
     overlap_chars: int = 150
     min_chunk_chars: int = 120
+    whole_section_factor: float = 1.75  # a section (PDF page) up to this many chunk_chars stays ONE chunk: grade cards, forms and
+    # resume pages lose their meaning when a header ("Semester 1") is separated from its figures ("SGPA 9.00")
 
 
 def sentence_spans(text: str) -> list[tuple[int, int]]:
@@ -34,7 +41,21 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
                     b -= 1
                 if b > a:
                     spans.append((a, b))
-    return spans
+    return _merge_false_breaks(text, spans)
+
+
+def _merge_false_breaks(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Re-join sentences that were split after an abbreviation or before a lower-case continuation (same paragraph only)."""
+    out: list[tuple[int, int]] = []
+    for a, b in spans:
+        if out and "\n" not in text[out[-1][1]:a]:
+            pa, pb = out[-1]
+            last = re.sub(r"[^\w.]", "", text[pa:pb].rsplit(None, 1)[-1]).rstrip(".").rsplit(".", 1)[-1].lower()
+            if last in _ABBREV or (len(last) == 1 and last.isalpha()) or text[a].islower():
+                out[-1] = (pa, b)
+                continue
+        out.append((a, b))
+    return out
 
 
 def _split_long(text: str, start: int, end: int, limit: int) -> list[tuple[int, int]]:
@@ -53,6 +74,9 @@ def chunk_section(section: Section, params: ChunkParams, first_idx: int) -> list
     text = section.text
     if len(text.strip()) < MIN_SECTION_CHARS:
         return []
+    if len(text) <= params.chunk_chars * params.whole_section_factor:
+        return [ChunkDraft(idx=first_idx, text=text.strip(), page_start=section.page, page_end=section.page, heading=section.heading,
+                           section_idx=section.index, char_start=0, char_end=len(text))]
     units: list[tuple[int, int]] = []
     for a, b in sentence_spans(text):
         units += _split_long(text, a, b, params.chunk_chars) if b - a > params.chunk_chars else [(a, b)]

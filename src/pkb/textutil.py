@@ -68,6 +68,15 @@ def content_terms(text: str, *, min_len: int = 3) -> list[str]:
     return out
 
 
+_ABBREVIATIONS = {"sem": "semester", "sems": "semesters", "yr": "year", "yrs": "years"}
+_ABBR_RE = re.compile(r"\b(" + "|".join(_ABBREVIATIONS) + r")\b", re.I)
+
+
+def expand_abbreviations(text: str) -> str:
+    """Expand a few very common short forms in a QUESTION ("sem 1" -> "semester 1") so they match the full words in documents."""
+    return _ABBR_RE.sub(lambda m: _ABBREVIATIONS[m.group(1).lower()], text)
+
+
 def numbers_in(text: str) -> set[str]:
     return {t for t in tokens(text) if is_number(t)}
 
@@ -89,6 +98,13 @@ first second former latter respectively however whereas while differ differs dif
 _META_STEMS = frozenset(stem(w) for w in META_WORDS)
 
 
+def _number_key(tok: str) -> str:
+    """Canonical form of a number token: 9.00, 9.0 and 9 are the same value."""
+    if "." in tok:
+        tok = tok.rstrip("0").rstrip(".")
+    return tok.lstrip("0") or "0" if tok.replace(".", "", 1).isdigit() else tok
+
+
 def sentence_support(sentence: str, passage: str) -> float:
     """Containment of the sentence's content terms in the passage, in [0, 1]. 0 if a number in the sentence is absent
     from the passage. Used by the citation verifier."""
@@ -96,10 +112,13 @@ def sentence_support(sentence: str, passage: str) -> float:
     if not terms:
         return 0.0
     p_terms = set(content_terms(passage))
-    if any(is_number(t) and t not in p_terms for t in terms):
+    p_numbers = {_number_key(t) for t in p_terms if is_number(t)}
+    if any(is_number(t) and _number_key(t) not in p_numbers for t in terms):
         return 0.0
-    uniq = set(terms)
-    return len(uniq & p_terms) / len(uniq)
+    # numbers match by value ("9.0" = "9.00"), words by stem
+    uniq = {_number_key(t) if is_number(t) else t for t in terms}
+    have = {_number_key(t) if is_number(t) else t for t in p_terms}
+    return len(uniq & have) / len(uniq)
 
 
 def token_f1(a: str, b: str) -> float:

@@ -2,10 +2,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import type { ArmResult, Citation } from '../api/types.ts'
+import type { Citation } from '../api/types.ts'
 import { groupByDocument, highlightParts, splitAnswer } from './citations.ts'
 import { describePassage, fileTypeOf, formatBytes, formatDate, formatDuration, formatRelative, percent, pluralize, stripExtension } from './format.ts'
-import { ARM_ORDER, barFraction, bestArms, formatMetricValue, heatLevel, improvement, METRICS, metricsInGroup, GROUPS } from './metrics.ts'
 import { answerTone, docBadge, isBusy, sortDocuments, statusHeadline, verdictLabel } from './status.ts'
 
 const cite = (n: number, doc = 'd1', name = 'a.pdf'): Citation => ({
@@ -110,52 +109,4 @@ test('status helpers and ordering', () => {
   ]
   assert.deepEqual(sortDocuments(docs).map((d) => d.name), ['c', 'd', 'a', 'b'])
   assert.deepEqual(docs.map((d) => d.name), ['b', 'a', 'c', 'd']) // input is not mutated
-})
-
-const arm = (m: Record<string, number | null>): ArmResult => ({
-  metrics: Object.fromEntries(Object.entries(m).map(([k, v]) => [k, { value: v, n: 10 }])), by_category: {}, n_records: 10,
-})
-
-test('metric catalogue is consistent', () => {
-  const keys = METRICS.map((m) => m.key)
-  assert.equal(new Set(keys).size, keys.length)
-  for (const g of GROUPS) assert.ok(metricsInGroup(g).length > 0, g)
-  assert.deepEqual(ARM_ORDER, ['A0', 'A1', 'A2', 'A3'])
-})
-
-test('best arms respect the direction of each metric and handle ties', () => {
-  const recall = METRICS.find((m) => m.key === 'recall@5')!
-  const unsupported = METRICS.find((m) => m.key === 'unsupported_rate')!
-  const results = { A0: arm({ 'recall@5': 0.6, unsupported_rate: 0.3 }), A1: arm({ 'recall@5': 0.8, unsupported_rate: 0.2 }), A2: arm({ 'recall@5': 0.8, unsupported_rate: 0.2 }), A3: arm({ 'recall@5': 0.7, unsupported_rate: 0.05 }) }
-  assert.deepEqual(bestArms(recall, results), ['A1', 'A2'])
-  assert.deepEqual(bestArms(unsupported, results), ['A3'])
-  assert.deepEqual(bestArms(recall, { A0: results.A0 }), []) // nothing to compare
-  assert.deepEqual(bestArms(recall, { A0: arm({ 'recall@5': null }), A1: results.A1 }), [])
-})
-
-test('improvement is signed so that positive means better', () => {
-  const recall = METRICS.find((m) => m.key === 'recall@5')!
-  const failure = METRICS.find((m) => m.key === 'failure_rate')!
-  assert.ok(Math.abs(improvement(recall, { value: 0.5, n: 1 }, { value: 0.7, n: 1 })! - 0.2) < 1e-9)
-  assert.ok(Math.abs(improvement(failure, { value: 0.1, n: 1 }, { value: 0.04, n: 1 })! - 0.06) < 1e-9)
-  assert.equal(improvement(recall, undefined, { value: 1, n: 1 }), null)
-})
-
-test('formatting and bars', () => {
-  const lat = METRICS.find((m) => m.key === 'latency_total_p50_ms')!
-  const rec = METRICS.find((m) => m.key === 'recall@5')!
-  assert.equal(formatMetricValue(lat, { value: 850, n: 3 }), '850 ms')
-  assert.equal(formatMetricValue(lat, { value: 12345, n: 3 }), '12.3 s')
-  assert.equal(formatMetricValue(rec, { value: 0.8333, n: 3 }), '0.83')
-  assert.equal(formatMetricValue(rec, undefined), 'n/a')
-  assert.equal(formatMetricValue(rec, { value: null, n: 0 }), 'n/a')
-  assert.equal(barFraction(0.5, 1), 0.5)
-  assert.equal(barFraction(2, 1), 1)
-  assert.equal(barFraction(null, 1), 0)
-  assert.equal(barFraction(1, 0), 0)
-  assert.equal(heatLevel(null), 0)
-  assert.equal(heatLevel(0.1), 1)
-  assert.equal(heatLevel(0.4), 2)
-  assert.equal(heatLevel(0.6), 3)
-  assert.equal(heatLevel(0.95), 4)
 })

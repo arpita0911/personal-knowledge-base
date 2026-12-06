@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 
 import { api, ApiError } from '../api/client.ts'
 import type { AppSettings, Arm, Collection, DocumentInfo, HistoryItem, QueryResponse } from '../api/types.ts'
-import { AnswerView, Composer, History, Thinking, Welcome } from '../components/Answer.tsx'
+import { AnswerView, Composer, HistoryDrawer, Thinking, Welcome } from '../components/Answer.tsx'
 import { PageHead } from '../components/Common.tsx'
-import { PixelArt } from '../pixel/PixelArt.tsx'
+import { Icon, PixelArt } from '../pixel/PixelArt.tsx'
 import { BOOK } from '../pixel/sprites.ts'
 
 export interface Turn {
@@ -13,7 +13,8 @@ export interface Turn {
   response: QueryResponse | null // null while pending
 }
 
-const SUGGESTIONS = ['Summarise the main points of my newest document', 'Which of my documents disagree with each other?', 'Compare how two of my documents treat the same topic']
+// Concrete questions that a passage can answer. (Vague ones such as "summarise my newest document" name no content to search for.)
+const SUGGESTIONS = ['What skills or topics are mentioned in my documents?', 'What numbers, dates or deadlines appear in my documents?', 'Do any of my documents give different values for the same thing?']
 
 function errorResponse(question: string, arm: Arm, e: unknown): QueryResponse {
   const err = e instanceof ApiError ? e : null
@@ -36,6 +37,7 @@ export function AskView({ docs, collections, activeCollection, settings }: Props
   const [text, setText] = useState('')
   const [arm, setArm] = useState<Arm>('A3')
   const [history, setHistory] = useState<HistoryItem[]>([])
+  const [historyOpen, setHistoryOpen] = useState(false)
   const nextKey = useRef(1)
   const endRef = useRef<HTMLDivElement>(null)
   const busy = turns.some((t) => t.response === null)
@@ -72,6 +74,7 @@ export function AskView({ docs, collections, activeCollection, settings }: Props
   const openHistory = async (id: string) => {
     try {
       const { response } = await api.historyItem(id)
+      setHistoryOpen(false)
       setTurns((t) => [...t, { key: nextKey.current++, question: response.question, response }])
     } catch (e) {
       setTurns((t) => [...t, { key: nextKey.current++, question: 'Earlier question', response: errorResponse('Earlier question', arm, e) }])
@@ -80,7 +83,25 @@ export function AskView({ docs, collections, activeCollection, settings }: Props
 
   return (
     <div className="page">
-      <PageHead title="Ask your" accent="documents" sub="Answers come only from what you have shelved, with the passage behind every claim." art={<PixelArt art={BOOK} scale={4} />} />
+      <PageHead
+        title="Ask your"
+        accent="documents"
+        sub="Answers come only from what you have shelved, with the passage behind every claim."
+        art={<PixelArt art={BOOK} scale={4} />}
+        actions={
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              void refreshHistory()
+              setHistoryOpen(true)
+            }}
+            aria-haspopup="dialog"
+          >
+            <Icon name="file" scale={1} /> Earlier questions{history.length ? ` (${history.length})` : ''}
+          </button>
+        }
+      />
       <div className="ask-layout">
         <div className="ask-main">
           {turns.length === 0 ? <Welcome hasDocuments={searchable.length > 0} suggestions={SUGGESTIONS} onPick={(q) => setText(q)} /> : null}
@@ -106,8 +127,10 @@ export function AskView({ docs, collections, activeCollection, settings }: Props
             scopeLabel={scopeLabel}
           />
         </div>
-        <History
+        <HistoryDrawer
+          open={historyOpen}
           items={history}
+          onClose={() => setHistoryOpen(false)}
           onOpen={(id) => void openHistory(id)}
           onClear={() => {
             void api.clearHistory().then(refreshHistory)

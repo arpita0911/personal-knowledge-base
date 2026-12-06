@@ -6,7 +6,7 @@ import { Dewey, Icon, PixelArt, PixelRule, Sparkle } from '../pixel/PixelArt.tsx
 import { MAGNIFIER, STAMP_CHECK } from '../pixel/sprites.ts'
 import { groupByDocument, highlightParts, splitAnswer } from '../lib/citations.ts'
 import { describePassage, formatDate, formatDuration, formatRelative } from '../lib/format.ts'
-import { ARM_NAMES } from '../lib/metrics.ts'
+import { ARM_NAMES } from '../lib/arms.ts'
 import { statusHeadline, verdictLabel } from '../lib/status.ts'
 import { ToneStamp } from './Common.tsx'
 
@@ -379,34 +379,59 @@ export function Composer({ value, onChange, onSubmit, busy, arm, onArm, arms, sc
 }
 
 // ---- history ------------------------------------------------------------------------------------------------------------------------------
-export function History({ items, onOpen, onClear }: { items: HistoryItem[]; onOpen: (id: string) => void; onClear: () => void }) {
+/** Earlier questions in a drawer on the right (native <dialog>: Escape, focus handling and a backdrop click all close it). */
+export function HistoryDrawer({ open, items, onClose, onOpen, onClear }: { open: boolean; items: HistoryItem[]; onClose: () => void; onOpen: (id: string) => void; onClear: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
   return (
-    <aside className="history" aria-label="Earlier questions">
-      <h2>Earlier questions</h2>
-      {items.length === 0 ? (
-        <p className="muted" style={{ fontSize: 14 }}>
-          Questions you ask will be kept here, on this computer only.
-        </p>
-      ) : (
-        <>
-          <PixelRule motif="heart" />
-          <ul>
-            {items.map((h) => (
-              <li key={h.id}>
-                <button type="button" onClick={() => onOpen(h.id)}>
-                  <div className="hq">{h.question}</div>
-                  <div className="hm">
-                    {h.status === 'answered' ? 'answered' : h.status === 'insufficient' ? 'not enough evidence' : h.status} · {formatRelative(h.created_at)}
-                  </div>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button type="button" className="btn btn-quiet" style={{ marginTop: 10, width: 'auto' }} onClick={onClear}>
-            <Icon name="trash" scale={1} /> Clear history
-          </button>
-        </>
-      )}
-    </aside>
+    <dialog
+      ref={ref}
+      className="drawer"
+      aria-label="Earlier questions"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose()
+      }}
+    >
+      {open ? (
+        <div className="history">
+          <div className="drawer-head">
+            <h2>Earlier questions</h2>
+            <button type="button" className="btn btn-icon" onClick={onClose} aria-label="Close">
+              <Icon name="close" />
+            </button>
+          </div>
+          {items.length === 0 ? (
+            <p className="muted" style={{ fontSize: 14 }}>
+              Questions you ask will be kept here, on this computer only.
+            </p>
+          ) : (
+            <>
+              <PixelRule motif="heart" />
+              <ul>
+                {items.map((h) => (
+                  <li key={h.id}>
+                    <button type="button" onClick={() => onOpen(h.id)}>
+                      <div className="hq">{h.question}</div>
+                      <div className="hm">
+                        {h.status === 'answered' ? 'answered' : h.status === 'insufficient' ? 'not enough evidence' : h.status} · {formatRelative(h.created_at)}
+                      </div>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="btn btn-quiet" style={{ marginTop: 10, width: 'auto' }} onClick={onClear}>
+                <Icon name="trash" scale={1} /> Clear history
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
+    </dialog>
   )
 }

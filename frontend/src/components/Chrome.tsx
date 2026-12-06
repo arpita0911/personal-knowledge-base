@@ -5,12 +5,11 @@ import type { Collection, Health } from '../api/types.ts'
 import { Dewey, Icon } from '../pixel/PixelArt.tsx'
 import type { Theme } from '../lib/theme.ts'
 
-export type View = 'library' | 'ask' | 'evaluation'
+export type View = 'library' | 'ask'
 
-const NAV: { view: View; label: string; icon: 'library' | 'ask' | 'chart' }[] = [
+const NAV: { view: View; label: string; icon: 'library' | 'ask' }[] = [
   { view: 'library', label: 'Library', icon: 'library' },
   { view: 'ask', label: 'Ask', icon: 'ask' },
-  { view: 'evaluation', label: 'Experiments', icon: 'chart' },
 ]
 
 interface SidebarProps {

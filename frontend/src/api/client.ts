@@ -1,5 +1,5 @@
 import type {
-  AppSettings, Arm, ChunkInfo, Collection, DocumentInfo, EvalRun, EvalRunSummary, Health, HistoryItem, QueryResponse,
+  AppSettings, Arm, ChunkInfo, Collection, DocumentInfo, Health, HistoryItem, QueryResponse,
 } from './types.ts'
 
 export class ApiError extends Error {
@@ -90,6 +90,4 @@ export const api = {
   deleteHistoryItem: (id: string) => request<void>(`/api/history/${id}`, { method: 'DELETE' }),
   clearHistory: () => request<void>('/api/history', { method: 'DELETE' }),
 
-  evalRuns: () => request<EvalRunSummary[]>('/api/evaluation/runs'),
-  evalRun: (id: string) => request<EvalRun>(`/api/evaluation/runs/${encodeURIComponent(id)}`),
 }

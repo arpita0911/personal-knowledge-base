@@ -12,6 +12,7 @@ from pkb.db import Database
 from pkb.embeddings import Embedder
 from pkb.models import Passage
 from pkb.rerank import Reranker
+from pkb.textutil import expand_abbreviations
 from pkb.vectorstore import VectorStore
 
 
@@ -59,6 +60,7 @@ class Retriever:
     def retrieve(self, query: str, *, mode: str = "hybrid", rerank: bool = False, document_ids: Sequence[str] | None = None,
                  final_k: int | None = None) -> RetrievalResult:
         p = self.params
+        query = expand_abbreviations(query)  # "sem 1" -> "semester 1"
         final_k = final_k or p.final_top_k
         timings: dict[str, float] = {}
         res = RetrievalResult(passages=[], mode=mode)

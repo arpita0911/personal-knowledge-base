@@ -1,0 +1,11 @@
+# Lightweight subset used by the unit tests and GitHub Actions: no PyTorch, no ChromaDB, no MLflow.
+# (Those libraries are imported lazily; tests that need them skip when they are absent.)
+fastapi>=0.110
+python-multipart>=0.0.9
+pydantic>=2.6
+numpy>=1.26
+PyYAML>=6.0
+python-dotenv>=1.0
+requests>=2.31
+pypdf>=4.0
+python-docx>=1.1

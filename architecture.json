@@ -1,0 +1,589 @@
+{
+  "title": "Marginalia: add documents, ask with evidence checks, evaluate separately",
+  "subtitle": "Everything runs locally. Orange steps are this project's own code (checks and lifecycle); blue steps call a local model. Written from the code; not yet run with real models.",
+  "lanes": [
+    "You (browser / terminal)",
+    "FastAPI app + services",
+    "Ingestion worker",
+    "SQLite \u00b7 ChromaDB \u00b7 files",
+    "Local models",
+    "Evaluation harness (CLI)"
+  ],
+  "lane_width": 290,
+  "phases": [
+    {
+      "y": 122,
+      "title": "A \u00b7 Add, replace or re-index a document"
+    },
+    {
+      "y": 716,
+      "title": "B \u00b7 Ask a question (configuration A3, the default)"
+    },
+    {
+      "y": 1376,
+      "title": "C \u00b7 Evaluate (command line; the app only displays results)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "upload",
+      "lane": 0,
+      "y": 142,
+      "kind": "human",
+      "title": "1 \u00b7 Add a document",
+      "lines": [
+        "PDF, DOCX, TXT or Markdown",
+        "Library page, drop box or Replace"
+      ]
+    },
+    {
+      "id": "register",
+      "lane": 1,
+      "y": 142,
+      "kind": "new-tool",
+      "title": "2 \u00b7 Register the upload",
+      "lines": [
+        "Check type and size, hash the bytes",
+        "Same bytes again \u2192 409, nothing indexed twice"
+      ]
+    },
+    {
+      "id": "store1",
+      "lane": 3,
+      "y": 142,
+      "kind": "tool",
+      "title": "SQLite + data/files",
+      "lines": [
+        "writes \u00b7 document and version (queued)",
+        "writes \u00b7 stored original"
+      ]
+    },
+    {
+      "id": "extract",
+      "lane": 2,
+      "y": 290,
+      "kind": "new-tool",
+      "title": "3 \u00b7 Extract, clean, chunk",
+      "lines": [
+        "PDF per page, DOCX headings, MD, TXT",
+        "Sentence-aware passages with offsets"
+      ]
+    },
+    {
+      "id": "embed",
+      "lane": 4,
+      "y": 290,
+      "kind": "agent",
+      "title": "4 \u00b7 Embed the passages",
+      "lines": [
+        "Sentence Transformers, runs locally",
+        "Embedding model named in .env"
+      ]
+    },
+    {
+      "id": "swap",
+      "lane": 3,
+      "y": 450,
+      "kind": "tool",
+      "title": "5 \u00b7 Swap versions atomically",
+      "lines": [
+        "One SQLite transaction: new passages in, old out; full-text rows follow by trigger",
+        "writes \u00b7 vectors to ChromaDB first"
+      ]
+    },
+    {
+      "id": "ok",
+      "lane": 2,
+      "y": 440,
+      "kind": "decision",
+      "title": "Indexed OK?",
+      "lines": []
+    },
+    {
+      "id": "shelved",
+      "lane": 1,
+      "y": 450,
+      "kind": "new-tool",
+      "title": "6 \u00b7 Mark shelved",
+      "lines": [
+        "Old version's vectors and stored file removed after the swap"
+      ]
+    },
+    {
+      "id": "seen",
+      "lane": 0,
+      "y": 450,
+      "kind": "human",
+      "title": "7 \u00b7 See the result",
+      "lines": [
+        "Library polls while busy",
+        "Shelved, or Failed with the reason and Try again"
+      ]
+    },
+    {
+      "id": "failed",
+      "lane": 2,
+      "y": 600,
+      "kind": "needs-human",
+      "title": "Mark failed",
+      "lines": [
+        "Roll back new vectors and passages",
+        "Previous version stays searchable"
+      ]
+    },
+    {
+      "id": "ask",
+      "lane": 0,
+      "y": 760,
+      "kind": "human",
+      "title": "8 \u00b7 Ask a question",
+      "lines": [
+        "Optionally limited to a shelf",
+        "Enter to ask"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "lane": 1,
+      "y": 760,
+      "kind": "new-tool",
+      "title": "9 \u00b7 Retrieve candidates",
+      "lines": [
+        "Dense and full-text (BM25) search",
+        "Fused by reciprocal rank"
+      ]
+    },
+    {
+      "id": "search",
+      "lane": 3,
+      "y": 760,
+      "kind": "tool",
+      "title": "SQLite FTS5 + ChromaDB",
+      "lines": [
+        "reads \u00b7 text hits and vector hits",
+        "hydrated from active passages only"
+      ]
+    },
+    {
+      "id": "rerank",
+      "lane": 4,
+      "y": 760,
+      "kind": "agent",
+      "title": "Rerank the candidates",
+      "lines": [
+        "Cross-encoder scores the top 20; best six kept",
+        "Query is embedded here for vector search"
+      ]
+    },
+    {
+      "id": "assess",
+      "lane": 1,
+      "y": 910,
+      "kind": "new-tool",
+      "title": "10 \u00b7 Assess the evidence",
+      "lines": [
+        "Relevance, term coverage, margin",
+        "Thresholds fitted on the dev questions"
+      ]
+    },
+    {
+      "id": "enough",
+      "lane": 1,
+      "y": 1050,
+      "kind": "decision",
+      "title": "Enough evidence?",
+      "lines": []
+    },
+    {
+      "id": "refuse",
+      "lane": 0,
+      "y": 1060,
+      "kind": "human",
+      "title": "Not enough evidence",
+      "lines": [
+        "Amber banner with the reasons",
+        "No model call was made"
+      ]
+    },
+    {
+      "id": "generate",
+      "lane": 4,
+      "y": 1060,
+      "kind": "agent",
+      "title": "11 \u00b7 Generate the answer",
+      "lines": [
+        "Qwen via Ollama, JSON with [S#] markers",
+        "status: answered, insufficient or conflict"
+      ]
+    },
+    {
+      "id": "verify",
+      "lane": 1,
+      "y": 1230,
+      "kind": "new-tool",
+      "title": "12 \u00b7 Verify the citations",
+      "lines": [
+        "Drop unsupported or uncited claims",
+        "Conflict needs two documents; rebuild sources"
+      ]
+    },
+    {
+      "id": "answer",
+      "lane": 0,
+      "y": 1230,
+      "kind": "human",
+      "title": "13 \u00b7 Read the answer",
+      "lines": [
+        "Citation chips open the passage",
+        "Answer, Conflict or Not enough evidence"
+      ]
+    },
+    {
+      "id": "hist",
+      "lane": 3,
+      "y": 1230,
+      "kind": "tool",
+      "title": "SQLite history",
+      "lines": [
+        "writes \u00b7 question, answer, citations"
+      ]
+    },
+    {
+      "id": "runcli",
+      "lane": 0,
+      "y": 1420,
+      "kind": "human",
+      "title": "14 \u00b7 Run the harness",
+      "lines": [
+        "pkb eval ingest \u00b7 calibrate \u00b7 run",
+        "On the target PC, not in the app"
+      ]
+    },
+    {
+      "id": "arms",
+      "lane": 5,
+      "y": 1420,
+      "kind": "new-tool",
+      "title": "15 \u00b7 Run arms A0 to A3",
+      "lines": [
+        "Same questions, model, documents",
+        "Own library: data/eval_library"
+      ]
+    },
+    {
+      "id": "score",
+      "lane": 5,
+      "y": 1570,
+      "kind": "new-tool",
+      "title": "16 \u00b7 Score each arm",
+      "lines": [
+        "Recall, MRR, nDCG, correctness, citations, abstention, conflicts, latency"
+      ]
+    },
+    {
+      "id": "runs",
+      "lane": 3,
+      "y": 1570,
+      "kind": "tool",
+      "title": "eval_runs + MLflow",
+      "lines": [
+        "writes \u00b7 summary.json, results.jsonl",
+        "writes \u00b7 MLflow parameters and metrics"
+      ]
+    },
+    {
+      "id": "page",
+      "lane": 1,
+      "y": 1740,
+      "kind": "tool",
+      "title": "Experiments page",
+      "lines": [
+        "reads \u00b7 GET /api/evaluation/runs",
+        "Read-only; never starts a run"
+      ]
+    },
+    {
+      "id": "compare",
+      "lane": 0,
+      "y": 1740,
+      "kind": "human",
+      "title": "17 \u00b7 Compare configurations",
+      "lines": [
+        "Bars, intervals, per-type table"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "upload",
+      "to": "register",
+      "from_port": "right",
+      "to_port": "left"
+    },
+    {
+      "from": "register",
+      "to": "store1",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "writes (queued)",
+      "label_at": [
+        782,
+        180
+      ]
+    },
+    {
+      "from": "register",
+      "to": "extract",
+      "from_port": "bottom",
+      "to_port": "left",
+      "via": [
+        [
+          481,
+          340
+        ]
+      ],
+      "label": "background job, one at a time",
+      "label_at": [
+        481,
+        291
+      ]
+    },
+    {
+      "from": "extract",
+      "to": "embed",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "passage texts",
+      "label_at": [
+        1100,
+        328
+      ]
+    },
+    {
+      "from": "embed",
+      "to": "swap",
+      "from_port": "bottom",
+      "to_port": "right",
+      "via": [
+        [
+          1405,
+          500
+        ]
+      ],
+      "label": "vectors",
+      "label_at": [
+        1355,
+        478
+      ]
+    },
+    {
+      "from": "swap",
+      "to": "ok",
+      "from_port": "left",
+      "to_port": "right"
+    },
+    {
+      "from": "ok",
+      "to": "shelved",
+      "from_port": "left",
+      "to_port": "right",
+      "label": "yes",
+      "label_at": [
+        635,
+        478
+      ]
+    },
+    {
+      "from": "shelved",
+      "to": "seen",
+      "from_port": "left",
+      "to_port": "right"
+    },
+    {
+      "from": "ok",
+      "to": "failed",
+      "from_port": "bottom",
+      "to_port": "top",
+      "label": "no",
+      "label_at": [
+        809,
+        582
+      ]
+    },
+    {
+      "from": "failed",
+      "to": "seen",
+      "from_port": "left",
+      "to_port": "bottom",
+      "via": [
+        [
+          173,
+          650
+        ]
+      ],
+      "label": "Failed card + Try again",
+      "label_at": [
+        396,
+        628
+      ],
+      "dashed": true
+    },
+    {
+      "from": "ask",
+      "to": "retrieve",
+      "from_port": "right",
+      "to_port": "left"
+    },
+    {
+      "from": "retrieve",
+      "to": "search",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "reads",
+      "label_at": [
+        772,
+        788
+      ]
+    },
+    {
+      "from": "search",
+      "to": "rerank",
+      "from_port": "right",
+      "to_port": "left"
+    },
+    {
+      "from": "rerank",
+      "to": "assess",
+      "from_port": "bottom",
+      "to_port": "right",
+      "via": [
+        [
+          1405,
+          960
+        ]
+      ],
+      "label": "ranked passages",
+      "label_at": [
+        1305,
+        938
+      ]
+    },
+    {
+      "from": "assess",
+      "to": "enough",
+      "from_port": "bottom",
+      "to_port": "top"
+    },
+    {
+      "from": "enough",
+      "to": "refuse",
+      "from_port": "left",
+      "to_port": "right",
+      "label": "no",
+      "label_at": [
+        327,
+        1088
+      ]
+    },
+    {
+      "from": "enough",
+      "to": "generate",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "yes (or weak: say what is missing)",
+      "label_at": [
+        912,
+        1088
+      ]
+    },
+    {
+      "from": "generate",
+      "to": "verify",
+      "from_port": "bottom",
+      "to_port": "top",
+      "via": [
+        [
+          1405,
+          1204
+        ],
+        [
+          481,
+          1204
+        ]
+      ],
+      "label": "answer with [S#] markers",
+      "label_at": [
+        1255,
+        1182
+      ]
+    },
+    {
+      "from": "verify",
+      "to": "answer",
+      "from_port": "left",
+      "to_port": "right"
+    },
+    {
+      "from": "verify",
+      "to": "hist",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "saves",
+      "label_at": [
+        789,
+        1258
+      ]
+    },
+    {
+      "from": "runcli",
+      "to": "arms",
+      "from_port": "right",
+      "to_port": "left",
+      "label": "starts the run",
+      "label_at": [
+        804,
+        1448
+      ]
+    },
+    {
+      "from": "arms",
+      "to": "score",
+      "from_port": "bottom",
+      "to_port": "top"
+    },
+    {
+      "from": "score",
+      "to": "runs",
+      "from_port": "left",
+      "to_port": "right",
+      "label": "writes",
+      "label_at": [
+        1552,
+        1598
+      ]
+    },
+    {
+      "from": "runs",
+      "to": "page",
+      "from_port": "bottom",
+      "to_port": "right",
+      "via": [
+        [
+          1097,
+          1790
+        ]
+      ],
+      "label": "read-only",
+      "label_at": [
+        1027,
+        1768
+      ]
+    },
+    {
+      "from": "page",
+      "to": "compare",
+      "from_port": "left",
+      "to_port": "right"
+    }
+  ]
+}

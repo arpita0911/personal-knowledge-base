@@ -1,0 +1,6 @@
+# Test and lint tools. The unit tests use fakes, so they do not need chromadb, sentence-transformers or mlflow;
+# CI installs only requirements-ci.txt plus this file.
+-r requirements-ci.txt
+pytest>=8.0
+ruff>=0.5
+httpx>=0.27

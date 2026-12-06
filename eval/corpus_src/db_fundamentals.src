@@ -1,0 +1,16 @@
+# Database Fundamentals
+
+## Transactions
+A transaction is a group of operations that the database treats as one unit. The ACID properties are atomicity, consistency, isolation and durability. Atomicity means that either all operations of a transaction take effect or none of them do.
+
+## Isolation levels
+The SQL standard defines four isolation levels. Read uncommitted allows dirty reads. Read committed prevents dirty reads. Repeatable read prevents non-repeatable reads. Serializable is the strictest level and makes transactions behave as if they ran one after another. PostgreSQL uses read committed as its default isolation level.
+
+## Indexes
+An index speeds up reads at the cost of slower writes and extra storage. A B-tree index keeps keys in sorted order and supports range queries. A hash index supports only equality lookups.
+
+## Normalization
+First normal form requires atomic column values. Second normal form removes partial dependencies on a composite key. Third normal form removes transitive dependencies between non-key columns.
+
+## Write-ahead logging
+Write-ahead logging records every change in a log before the change is applied to the data files. After a crash the database replays the log to restore a consistent state. This provides durability.

@@ -1,0 +1,19 @@
+# Inventory Service API v1
+
+## Overview
+The Inventory Service exposes a REST API under the path /v1. All responses are JSON.
+
+## Authentication
+Clients authenticate with an API key sent in the X-Api-Key header. Keys are issued per team and expire after 12 months.
+
+## Rate limits
+The standard rate limit is 100 requests per minute per API key. Requests above the limit receive HTTP status 429.
+
+## Pagination
+List endpoints return 25 items per page by default. The maximum page size is 100.
+
+## Timeouts
+The server closes requests that take longer than 30 seconds.
+
+## Client library
+The official Python client requires Python 3.9 or newer.

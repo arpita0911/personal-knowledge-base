@@ -1,0 +1,19 @@
+# Capstone Project Design Document
+
+## Team and roles
+The team has four members. Priya is responsible for the backend, Marcus for the frontend, Elena for data and evaluation, and Tomas for infrastructure and deployment.
+
+## Goals
+The project builds a study assistant that answers questions about course materials. The target users are university students.
+
+## Milestones
+Milestone M1 is a working document ingestion pipeline and is due on 28 March. Milestone M2 is the first end-to-end demo and is due on 25 April. The final report and presentation are due on 30 May.
+
+## Architecture decisions
+The team chose PostgreSQL over MongoDB because the data is relational and the team already knows SQL. The API follows REST conventions instead of GraphQL to keep the client simple. Services are deployed with Docker Compose on a single server.
+
+## Testing strategy
+The target unit test coverage is 80 percent. Integration tests run in continuous integration on every pull request. A manual usability test with five students is planned before the final report.
+
+## Risks
+The main risk is the limited GPU time available for experiments. The mitigation is to cache embeddings and to run the full evaluation only twice.

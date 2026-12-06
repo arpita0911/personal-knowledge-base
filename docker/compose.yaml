@@ -1,0 +1,24 @@
+# Optional. Runs the app and Ollama together. Models and documents live in named volumes, never in the image.
+# After the first start pull the model once:  docker compose -f docker/compose.yaml exec ollama ollama pull qwen3:8b
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      PKB_OLLAMA_HOST: http://ollama:11434
+      PKB_EMBEDDING_DEVICE: cpu
+      PKB_RERANKER_DEVICE: cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - pkb-data:/data
+    depends_on:
+      - ollama
+volumes:
+  ollama:
+  pkb-data:

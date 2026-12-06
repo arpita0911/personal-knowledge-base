@@ -1,0 +1,15 @@
+# Scaling Relational Databases
+
+## Replication
+Replication copies data from a primary server to one or more replicas. Read replicas serve queries and reduce the load on the primary. With asynchronous replication the primary does not wait for the replicas, so the replication lag is typically under 100 milliseconds on a local network. With synchronous replication the primary waits for an acknowledgement from a replica before it confirms the write, which increases write latency.
+
+=== PAGE ===
+## Sharding
+Sharding splits a table across several servers. Hash sharding applies a hash function to the key and spreads keys evenly across shards. Range sharding keeps neighbouring keys together, which suits range queries but can create hot shards when many requests target the same range. Changing the number of shards is costly because data must move between servers. Consistent hashing reduces the amount of data that moves.
+
+=== PAGE ===
+## CAP theorem
+The CAP theorem states that a distributed data store cannot guarantee consistency, availability and partition tolerance at the same time. When a network partition occurs the system must choose between consistency and availability.
+
+## Caching
+The cache-aside pattern loads data into the cache only when it is requested. The course project uses a cache TTL of 300 seconds. Cached entries are invalidated whenever the underlying row is written.

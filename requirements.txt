@@ -1,0 +1,18 @@
+# Runtime dependencies (kept in step with pyproject.toml; tests/test_repo_consistency.py checks this).
+# sentence-transformers pulls in PyTorch. On a machine without an NVIDIA GPU use:
+#   powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1 -Cpu
+# which installs the smaller CPU-only PyTorch build first.
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+numpy>=1.26
+PyYAML>=6.0
+python-dotenv>=1.0
+requests>=2.31
+pypdf>=4.0
+python-docx>=1.1
+chromadb>=0.5
+sentence-transformers>=3.0
+mlflow>=2.14
+psutil>=5.9

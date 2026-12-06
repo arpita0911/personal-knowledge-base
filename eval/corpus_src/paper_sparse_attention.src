@@ -1,0 +1,32 @@
+# Sparse Window Attention for Long Documents
+
+A. Rao and J. Lindqvist
+
+## Abstract
+Transformer models read long documents poorly because the cost of full attention grows quadratically with the sequence length. We propose Sparse Window Attention (SWA), which combines a local window with a small number of global tokens. On the LongDocQA benchmark SWA reaches 71.4 percent accuracy, while the full attention baseline reaches 68.9 percent. SWA reduces memory use by 38 percent and runs 1.7 times faster at 16k tokens.
+
+## 1 Introduction
+Question answering over long documents requires a model to find evidence that may lie thousands of tokens away from the question. Full attention compares every token with every other token, which becomes prohibitive beyond a few thousand tokens. Earlier sparse patterns use fixed windows and lose information that lies outside the window. We keep a local window but add global tokens that every position can attend to.
+
+=== PAGE ===
+## 2 Method
+SWA lets each token attend to a local window of 256 tokens on each side. In addition, 8 global tokens are placed at the start of every sequence and attend to all positions. All other tokens may attend to the global tokens. The attention pattern is implemented with block-sparse kernels, so the cost grows linearly with the sequence length.
+
+## 3 Training setup
+The model is trained with a learning rate of 0.0003 and the Adam optimiser. Training uses a linear warmup followed by cosine decay. The same schedule is used for all baselines so that the comparison is fair.
+
+=== PAGE ===
+## 4 Experiments
+LongDocQA contains 2,500 questions over documents of 8,000 to 32,000 tokens. We compare SWA with full attention and with a sliding window without global tokens.
+
+Table 1 summarises the accuracy on LongDocQA. Full attention reaches 68.9 percent, the sliding window alone reaches 66.2 percent and SWA reaches 71.4 percent.
+
+## 5 Ablation
+Removing the global tokens lowers the accuracy of SWA to 67.0 percent. A window of 128 tokens gives 69.8 percent. A window of 512 tokens gives 71.6 percent but uses more memory, so we use 256 tokens as the default.
+
+=== PAGE ===
+## 6 Limitations
+We evaluated only English documents. The number of global tokens is fixed at 8 for all inputs. SWA does not help tasks that need dense links between every pair of distant passages.
+
+## 7 Conclusion
+Sparse Window Attention gives the best accuracy per unit of memory among the compared methods. It is simple to add to existing models and needs no external index.

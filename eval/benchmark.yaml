@@ -1,0 +1,550 @@
+# Benchmark for the evidence-aware RAG ablation: 72 questions over the synthetic corpus in eval/corpus_src.
+#
+# STATUS: authored by the project team's assistant and checked OFFLINE by `python -m pkb eval validate` (every gold quote must occur
+# verbatim in the text the application extracts, on the stated PDF page). It still needs HUMAN VERIFICATION by you: read each
+# question, its reference answer and its quotes against the generated documents before you rely on the numbers
+# (procedure: docs/evaluation.md). Facts are fictional, so a model cannot answer them from memory.
+#
+# Labels are span-based, not chunk-based: `spans` are verbatim quotes, `keypoints` are groups of acceptable alternative strings (a
+# group is satisfied if ANY alternative occurs in the answer, case-insensitively; the answer is correct if ALL groups are satisfied).
+# `split: dev` questions are for threshold calibration and prompt work only; report results on `test`.
+version: 1
+questions:
+  # ================================================================== single_fact (14)
+  - id: SF01
+    category: single_fact
+    split: dev
+    question: "What is the default learning rate for Adam in the optimization notes?"
+    reference_answer: "0.001."
+    keypoints: [["0.001"]]
+    spans: [{doc: ml_optimization.md, quote: "the default learning rate is 0.01 for plain gradient descent and 0.001 for Adam"}]
+  - id: SF02
+    category: single_fact
+    split: dev
+    question: "What batch size do the course labs use by default?"
+    reference_answer: "64."
+    keypoints: [["64"]]
+    spans: [{doc: ml_optimization.md, quote: "The default batch size in the course labs is 64"}]
+  - id: SF03
+    category: single_fact
+    split: dev
+    question: "How many steps does the learning rate warmup phase last?"
+    reference_answer: "500 steps."
+    keypoints: [["500"]]
+    spans: [{doc: ml_optimization.md, quote: "A warmup phase of 500 steps raises the learning rate linearly from zero"}]
+  - id: SF04
+    category: single_fact
+    question: "At what gradient norm do the labs clip gradients?"
+    reference_answer: "1.0."
+    keypoints: [["1.0"]]
+    spans: [{doc: ml_optimization.md, quote: "The labs clip the gradient norm at 1.0 to avoid exploding gradients"}]
+  - id: SF05
+    category: single_fact
+    question: "What patience is used for early stopping in the regularization notes?"
+    reference_answer: "5 epochs."
+    keypoints: [["5 epochs", "five epochs", "patience of 5", "patience is 5", "5 epoch"]]
+    spans: [{doc: ml_regularization.txt, quote: "The patience used in the labs is 5 epochs"}]
+  - id: SF06
+    category: single_fact
+    question: "Which label smoothing value is common for classification?"
+    reference_answer: "0.1."
+    keypoints: [["0.1"]]
+    spans: [{doc: ml_regularization.txt, quote: "A smoothing value of 0.1 is common for classification"}]
+  - id: SF07
+    category: single_fact
+    question: "How many folds do the labs use for cross-validation?"
+    reference_answer: "5 folds."
+    keypoints: [["5 folds", "five folds", "5-fold", "five-fold", "5 fold"]]
+    spans: [{doc: ml_evaluation_metrics.docx, quote: "The labs use 5 folds"}]
+  - id: SF08
+    category: single_fact
+    question: "What is the default isolation level in PostgreSQL?"
+    reference_answer: "Read committed."
+    keypoints: [["read committed"]]
+    spans: [{doc: db_fundamentals.md, quote: "PostgreSQL uses read committed as its default isolation level"}]
+  - id: SF09
+    category: single_fact
+    question: "Which port do DNS queries usually use?"
+    reference_answer: "Port 53 (over UDP)."
+    keypoints: [["53"]]
+    spans: [{doc: textbook_networks_ch4.txt, quote: "DNS queries usually use UDP on port 53"}]
+  - id: SF10
+    category: single_fact
+    question: "Who is responsible for infrastructure and deployment in the capstone team?"
+    reference_answer: "Tomas."
+    keypoints: [["tomas"]]
+    spans: [{doc: capstone_design.md, quote: "Tomas for infrastructure and deployment"}]
+  - id: SF11
+    category: single_fact
+    question: "Within how many minutes must the on-call engineer respond to a SEV1 page?"
+    reference_answer: "Within 15 minutes."
+    keypoints: [["15 minutes", "15 min", "fifteen minutes"]]
+    spans: [{doc: inventory_runbook.docx, quote: "must respond to a SEV1 page within 15 minutes"}]
+  - id: SF12
+    category: single_fact
+    question: "At what time are the Inventory Service database backups taken?"
+    reference_answer: "Every night at 02:00 UTC."
+    keypoints: [["02:00", "2:00", "2 am", "2am"]]
+    spans: [{doc: inventory_runbook.docx, quote: "The database is backed up every night at 02:00 UTC"}]
+  - id: SF13
+    category: single_fact
+    question: "What accuracy does Sparse Window Attention reach on LongDocQA?"
+    reference_answer: "71.4 percent."
+    keypoints: [["71.4"]]
+    spans: [{doc: paper_sparse_attention.pdf, page: 1, quote: "SWA reaches 71.4 percent accuracy"}]
+  - id: SF14
+    category: single_fact
+    question: "On which dates is the Lisbon trip?"
+    reference_answer: "From 12 July to 19 July."
+    keypoints: [["12 july"], ["19 july"]]
+    spans: [{doc: personal_notes_misc.md, quote: "The trip to Lisbon starts on 12 July and ends on 19 July"}]
+
+  # ================================================================== terminology (10)
+  - id: T01
+    category: terminology
+    split: dev
+    question: "What does atomicity mean in the ACID properties?"
+    reference_answer: "Either all operations of a transaction take effect or none of them do."
+    keypoints: [["all operations", "all of its operations", "all of the operations", "all or nothing", "either all"]]
+    spans: [{doc: db_fundamentals.md, quote: "Atomicity means that either all operations of a transaction take effect or none of them do"}]
+  - id: T02
+    category: terminology
+    split: dev
+    question: "What is the difference between macro and micro averaging?"
+    reference_answer: "Macro averaging takes the unweighted mean of the per-class metrics; micro averaging pools all predictions first, so frequent classes dominate."
+    keypoints: [["unweighted mean", "mean of the per-class", "average of the per-class", "each class"], ["pool", "pooled", "pools", "all predictions"]]
+    spans:
+      - {doc: ml_evaluation_metrics.docx, quote: "Macro averaging computes the metric for each class and then takes the unweighted mean"}
+      - {doc: ml_evaluation_metrics.docx, quote: "Micro averaging pools all predictions before computing the metric"}
+  - id: T03
+    category: terminology
+    question: "What does L1 regularization do to the weights of a model?"
+    reference_answer: "It adds the absolute values of the weights to the loss and drives many weights exactly to zero, making the model sparse."
+    keypoints: [["zero", "sparse"]]
+    spans: [{doc: ml_regularization.txt, quote: "L1 regularization adds the absolute values of the weights and drives many weights exactly to zero"}]
+  - id: T04
+    category: terminology
+    question: "What is a CNAME record?"
+    reference_answer: "A DNS record that makes one name an alias for another name."
+    keypoints: [["alias"]]
+    spans: [{doc: textbook_networks_ch4.txt, quote: "A CNAME record makes one name an alias for another name"}]
+  - id: T05
+    category: terminology
+    question: "How is the F1 score defined?"
+    reference_answer: "As the harmonic mean of precision and recall."
+    keypoints: [["harmonic mean"]]
+    spans: [{doc: ml_evaluation_metrics.docx, quote: "The F1 score is the harmonic mean of precision and recall"}]
+  - id: T06
+    category: terminology
+    question: "What are the steps of the TCP three-way handshake?"
+    reference_answer: "The client sends SYN, the server answers with SYN-ACK, and the client completes with ACK."
+    keypoints: [["syn"], ["syn-ack", "syn ack"], ["ack"]]
+    spans: [{doc: textbook_networks_ch4.txt, quote: "The client sends SYN, the server answers with SYN-ACK, and the client completes the handshake with ACK"}]
+  - id: T07
+    category: terminology
+    question: "What is write-ahead logging and which property does it provide?"
+    reference_answer: "Every change is written to a log before it is applied to the data files; this provides durability."
+    keypoints: [["log"], ["durab"]]
+    spans:
+      - {doc: db_fundamentals.md, quote: "Write-ahead logging records every change in a log before the change is applied to the data files"}
+      - {doc: db_fundamentals.md, quote: "replays the log to restore a consistent state. This provides durability"}
+  - id: T08
+    category: terminology
+    question: "What value does the AUC take for random guessing?"
+    reference_answer: "0.5."
+    keypoints: [["0.5"]]
+    spans: [{doc: ml_evaluation_metrics.docx, quote: "equals 0.5 for random guessing and 1.0 for a perfect ranking"}]
+  - id: T09
+    category: terminology
+    question: "What is the difference between a B-tree index and a hash index?"
+    reference_answer: "A B-tree keeps keys sorted and supports range queries; a hash index supports only equality lookups."
+    keypoints: [["range"], ["equality"]]
+    spans:
+      - {doc: db_fundamentals.md, quote: "A B-tree index keeps keys in sorted order and supports range queries"}
+      - {doc: db_fundamentals.md, quote: "A hash index supports only equality lookups"}
+  - id: T10
+    category: terminology
+    question: "What does third normal form remove?"
+    reference_answer: "Transitive dependencies between non-key columns."
+    keypoints: [["transitive"]]
+    spans: [{doc: db_fundamentals.md, quote: "Third normal form removes transitive dependencies between non-key columns"}]
+
+  # ================================================================== multi_section (8): several sections of ONE document
+  - id: MS01
+    category: multi_section
+    split: dev
+    question: "In the optimization notes, what is the typical momentum coefficient and what is Adam's default beta2?"
+    reference_answer: "The momentum coefficient is typically 0.9 and Adam's beta2 is 0.999."
+    keypoints: [["0.9"], ["0.999"]]
+    spans:
+      - {doc: ml_optimization.md, quote: "A momentum coefficient of 0.9 is typical"}
+      - {doc: ml_optimization.md, quote: "beta1 of 0.9, beta2 of 0.999 and epsilon of 1e-8"}
+  - id: MS02
+    category: multi_section
+    split: dev
+    question: "Which learning rate schedule lowers the rate smoothly to zero, and how long is the warmup phase?"
+    reference_answer: "Cosine decay; the warmup lasts 500 steps."
+    keypoints: [["cosine"], ["500"]]
+    spans:
+      - {doc: ml_optimization.md, quote: "Cosine decay lowers the learning rate smoothly from its initial value to zero"}
+      - {doc: ml_optimization.md, quote: "A warmup phase of 500 steps raises the learning rate linearly from zero"}
+  - id: MS03
+    category: multi_section
+    question: "What are the default learning rates for plain gradient descent and for Adam, and the default batch size?"
+    reference_answer: "0.01 for plain gradient descent, 0.001 for Adam, and a batch size of 64."
+    keypoints: [["0.01"], ["0.001"], ["64"]]
+    spans:
+      - {doc: ml_optimization.md, quote: "the default learning rate is 0.01 for plain gradient descent and 0.001 for Adam"}
+      - {doc: ml_optimization.md, quote: "The default batch size in the course labs is 64"}
+  - id: MS04
+    category: multi_section
+    question: "Which isolation level is the strictest, and which one does PostgreSQL use by default?"
+    reference_answer: "Serializable is the strictest; PostgreSQL defaults to read committed."
+    keypoints: [["serializable"], ["read committed"]]
+    spans:
+      - {doc: db_fundamentals.md, quote: "Serializable is the strictest level"}
+      - {doc: db_fundamentals.md, quote: "PostgreSQL uses read committed as its default isolation level"}
+  - id: MS05
+    category: multi_section
+    question: "How often is the inventory database backed up, and how often is a restore test performed?"
+    reference_answer: "Backed up every night at 02:00 UTC; a restore test is performed once a month."
+    keypoints: [["every night", "nightly", "daily", "every day"], ["once a month", "monthly", "every month"]]
+    spans:
+      - {doc: inventory_runbook.docx, quote: "The database is backed up every night at 02:00 UTC"}
+      - {doc: inventory_runbook.docx, quote: "A restore test is performed once a month"}
+  - id: MS06
+    category: multi_section
+    question: "Which database did the capstone team choose, and how are the services deployed?"
+    reference_answer: "PostgreSQL; the services are deployed with Docker Compose on a single server."
+    keypoints: [["postgresql", "postgres"], ["docker compose"]]
+    spans:
+      - {doc: capstone_design.md, quote: "The team chose PostgreSQL over MongoDB because the data is relational"}
+      - {doc: capstone_design.md, quote: "Services are deployed with Docker Compose on a single server"}
+  - id: MS07
+    category: multi_section
+    question: "Which protocol provides encryption on top of TCP, and which DNS record names the mail server?"
+    reference_answer: "TLS provides encryption on top of TCP; the MX record names the mail server."
+    keypoints: [["tls"], ["mx"]]
+    spans:
+      - {doc: textbook_networks_ch4.txt, quote: "TLS provides encryption and authentication on top of TCP"}
+      - {doc: textbook_networks_ch4.txt, quote: "An MX record names the mail server for a domain"}
+  - id: MS08
+    category: multi_section
+    question: "What early stopping patience and what default weight decay do the labs use?"
+    reference_answer: "A patience of 5 epochs and a weight decay of 0.01."
+    keypoints: [["5 epochs", "five epochs", "patience of 5", "patience is 5"], ["0.01"]]
+    spans:
+      - {doc: ml_regularization.txt, quote: "The patience used in the labs is 5 epochs"}
+      - {doc: ml_regularization.txt, quote: "The default weight decay in the labs is 0.01"}
+
+  # ================================================================== cross_document (10): evidence in different documents
+  - id: CD01
+    category: cross_document
+    split: dev
+    question: "Which learning rate does the sparse attention paper use for training, and how does it compare with the default Adam learning rate in the optimization notes?"
+    reference_answer: "The paper uses 0.0003, which is lower than the notes' default Adam learning rate of 0.001."
+    keypoints: [["0.0003", "3e-4"], ["0.001"]]
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 2, quote: "The model is trained with a learning rate of 0.0003 and the Adam optimiser"}
+      - {doc: ml_optimization.md, quote: "the default learning rate is 0.01 for plain gradient descent and 0.001 for Adam"}
+  - id: CD02
+    category: cross_document
+    split: dev
+    question: "Who is responsible for the backend in the capstone team and what was that person asked to do in the meeting minutes?"
+    reference_answer: "Priya; she will add reranking to the backend by 25 April."
+    keypoints: [["priya"], ["reranking"]]
+    spans:
+      - {doc: capstone_design.md, quote: "Priya is responsible for the backend"}
+      - {doc: capstone_meeting_minutes.docx, quote: "Priya will add reranking to the backend by 25 April"}
+  - id: CD03
+    category: cross_document
+    question: "What is Elena's role in the design document, and which action item did she receive in the minutes?"
+    reference_answer: "Elena is responsible for data and evaluation; she will label 70 evaluation questions by 18 April."
+    keypoints: [["data and evaluation", "evaluation"], ["70"]]
+    spans:
+      - {doc: capstone_design.md, quote: "Elena for data and evaluation"}
+      - {doc: capstone_meeting_minutes.docx, quote: "Elena will label 70 evaluation questions by 18 April"}
+  - id: CD04
+    category: cross_document
+    question: "Which team member handles infrastructure, and what was he asked to set up by 15 April?"
+    reference_answer: "Tomas; continuous integration."
+    keypoints: [["tomas"], ["continuous integration"]]
+    spans:
+      - {doc: capstone_design.md, quote: "Tomas for infrastructure and deployment"}
+      - {doc: capstone_meeting_minutes.docx, quote: "Tomas will set up continuous integration by 15 April"}
+  - id: CD05
+    category: cross_document
+    question: "What is PostgreSQL's default isolation level, and how large is the typical asynchronous replication lag according to the scaling document?"
+    reference_answer: "Read committed; the lag is typically under 100 milliseconds on a local network."
+    keypoints: [["read committed"], ["100 ms", "100 milliseconds", "under 100"]]
+    spans:
+      - {doc: db_fundamentals.md, quote: "PostgreSQL uses read committed as its default isolation level"}
+      - {doc: db_scaling.pdf, page: 1, quote: "the replication lag is typically under 100 milliseconds on a local network"}
+  - id: CD06
+    category: cross_document
+    question: "What default weight decay and what default batch size do the course labs use?"
+    reference_answer: "A weight decay of 0.01 and a batch size of 64."
+    keypoints: [["0.01"], ["64"]]
+    spans:
+      - {doc: ml_regularization.txt, quote: "The default weight decay in the labs is 0.01"}
+      - {doc: ml_optimization.md, quote: "The default batch size in the course labs is 64"}
+  - id: CD07
+    category: cross_document
+    question: "Which service does the runbook cover, and under which path is version 2 of its API served?"
+    reference_answer: "The Inventory Service; version 2 is served under /v2."
+    keypoints: [["inventory"], ["/v2"]]
+    spans:
+      - {doc: inventory_runbook.docx, quote: "SEV1 means a full outage of the Inventory Service"}
+      - {doc: api_inventory_v2.md, quote: "is served under the path /v2 and replaces version 1"}
+  - id: CD08
+    category: cross_document
+    question: "What dropout rate do the labs use for attention layers, and how large is the local attention window in Sparse Window Attention?"
+    reference_answer: "0.1 for attention layers; a local window of 256 tokens on each side."
+    keypoints: [["0.1"], ["256"]]
+    spans:
+      - {doc: ml_regularization.txt, quote: "a dropout rate of 0.5 for fully connected layers and 0.1 for attention layers"}
+      - {doc: paper_sparse_attention.pdf, page: 2, quote: "attend to a local window of 256 tokens on each side"}
+  - id: CD09
+    category: cross_document
+    question: "How many items does a list endpoint of the version 2 inventory API return by default, and which status code means that a resource was not found?"
+    reference_answer: "50 items per page; the code 404 means not found."
+    keypoints: [["50"], ["404"]]
+    spans:
+      - {doc: api_inventory_v2.md, quote: "List endpoints return 50 items per page by default"}
+      - {doc: textbook_networks_ch4.txt, quote: "the code 404 means that the resource was not found"}
+  - id: CD10
+    category: cross_document
+    question: "How is recall defined, and how many evaluation questions was Elena asked to label?"
+    reference_answer: "Recall is the fraction of truly positive examples that the model finds; Elena labels 70 questions."
+    keypoints: [["truly positive", "true positive", "actual positive"], ["70"]]
+    spans:
+      - {doc: ml_evaluation_metrics.docx, quote: "Recall is the fraction of truly positive examples that the model finds"}
+      - {doc: capstone_meeting_minutes.docx, quote: "Elena will label 70 evaluation questions by 18 April"}
+
+  # ================================================================== comparison (8)
+  - id: CP01
+    category: comparison
+    split: dev
+    question: "Compare the accuracy of Sparse Window Attention and the retrieval-enhanced model on LongDocQA."
+    reference_answer: "Sparse Window Attention reaches 71.4 percent, the retrieval-enhanced model 69.8 percent."
+    keypoints: [["71.4"], ["69.8"]]
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 1, quote: "SWA reaches 71.4 percent accuracy"}
+      - {doc: paper_retrieval_lm.pdf, page: 1, quote: "our retrieval-enhanced model reaches 69.8 percent accuracy"}
+  - id: CP02
+    category: comparison
+    question: "How do the two long-document papers compare in memory reduction?"
+    reference_answer: "Sparse Window Attention reduces memory by 38 percent; the retrieval-enhanced model by 52 percent."
+    keypoints: [["38"], ["52"]]
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 1, quote: "SWA reduces memory use by 38 percent"}
+      - {doc: paper_retrieval_lm.pdf, page: 1, quote: "The model reduces memory use by 52 percent"}
+  - id: CP03
+    category: comparison
+    question: "Which approach is faster at 16k tokens, Sparse Window Attention or the retrieval-enhanced model, and by how much?"
+    reference_answer: "The retrieval-enhanced model is faster: 2.1 times faster versus 1.7 times for Sparse Window Attention."
+    keypoints: [["2.1"], ["1.7"]]
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 1, quote: "runs 1.7 times faster at 16k tokens"}
+      - {doc: paper_retrieval_lm.pdf, page: 1, quote: "runs 2.1 times faster at 16k tokens"}
+  - id: CP04
+    category: comparison
+    question: "Compare L1 and L2 regularization."
+    reference_answer: "L2 adds the squared norm of the weights and shrinks all weights smoothly; L1 adds the absolute values and drives many weights exactly to zero, making the model sparse."
+    keypoints: [["squared"], ["absolute"], ["zero", "sparse"]]
+    spans:
+      - {doc: ml_regularization.txt, quote: "L2 regularization adds the squared norm of the weights to the loss and shrinks all weights smoothly"}
+      - {doc: ml_regularization.txt, quote: "L1 regularization adds the absolute values of the weights and drives many weights exactly to zero"}
+  - id: CP05
+    category: comparison
+    question: "Compare TCP and UDP."
+    reference_answer: "TCP provides reliable, ordered delivery of a byte stream; UDP provides unreliable datagram delivery with lower overhead."
+    keypoints: [["reliable", "ordered"], ["unreliable", "datagram", "lower overhead"]]
+    spans:
+      - {doc: textbook_networks_ch4.txt, quote: "TCP provides reliable, ordered delivery of a byte stream"}
+      - {doc: textbook_networks_ch4.txt, quote: "UDP provides unreliable datagram delivery with lower overhead"}
+  - id: CP06
+    category: comparison
+    question: "How does authentication differ between version 1 and version 2 of the Inventory API?"
+    reference_answer: "Version 1 uses API keys in the X-Api-Key header; version 2 uses OAuth 2 bearer tokens."
+    keypoints: [["api key"], ["bearer", "oauth"]]
+    spans:
+      - {doc: api_inventory_v1.md, quote: "Clients authenticate with an API key sent in the X-Api-Key header"}
+      - {doc: api_inventory_v2.md, quote: "Version 2 uses OAuth 2 bearer tokens instead of API keys"}
+  - id: CP07
+    category: comparison
+    question: "Compare hash sharding with range sharding."
+    reference_answer: "Hash sharding spreads keys evenly across shards; range sharding keeps neighbouring keys together, which suits range queries but can create hot shards."
+    keypoints: [["evenly"], ["neighbouring", "neighboring", "range queries"], ["hot"]]
+    spans:
+      - {doc: db_scaling.pdf, page: 2, quote: "Hash sharding applies a hash function to the key and spreads keys evenly across shards"}
+      - {doc: db_scaling.pdf, page: 2, quote: "Range sharding keeps neighbouring keys together, which suits range queries but can create hot shards"}
+  - id: CP08
+    category: comparison
+    question: "What limitations do the two long-document papers each list?"
+    reference_answer: "The sparse attention paper evaluated only English documents and fixes the number of global tokens at 8; the retrieval paper notes that retrieval errors propagate to the final answer."
+    keypoints: [["english", "global tokens"], ["retrieval errors", "errors propagate", "propagate"]]
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 4, quote: "We evaluated only English documents"}
+      - {doc: paper_retrieval_lm.pdf, page: 4, quote: "Retrieval errors propagate to the final answer"}
+
+  # ================================================================== unanswerable (12): near-topic traps, the library does not say
+  - id: U01
+    category: unanswerable
+    split: dev
+    question: "What is the default dropout rate for convolutional layers?"
+    answerable: false
+    reference_answer: "Not stated: the notes give dropout rates only for fully connected and attention layers."
+  - id: U02
+    category: unanswerable
+    split: dev
+    question: "What is the rate limit of the enterprise tier of the Inventory Service API?"
+    answerable: false
+    reference_answer: "Not stated: only the standard rate limit is documented."
+  - id: U03
+    category: unanswerable
+    split: dev
+    question: "Who is the quality assurance lead of the capstone team?"
+    answerable: false
+    reference_answer: "Not stated: the design document lists backend, frontend, data and evaluation, and infrastructure roles only."
+  - id: U04
+    category: unanswerable
+    split: dev
+    question: "What batch size was used in the Sparse Window Attention experiments?"
+    answerable: false
+    reference_answer: "Not stated in the paper."
+  - id: U05
+    category: unanswerable
+    split: dev
+    question: "Which GPU model was used to train the retrieval-enhanced language model?"
+    answerable: false
+    reference_answer: "Not stated: only the GPU hours relative to the baseline are given."
+  - id: U06
+    category: unanswerable
+    question: "What is the population of Lisbon?"
+    answerable: false
+    reference_answer: "Not stated: the personal notes only mention the trip dates and the hotel district."
+  - id: U07
+    category: unanswerable
+    question: "What is the default isolation level in MySQL?"
+    answerable: false
+    reference_answer: "Not stated: the notes only give PostgreSQL's default."
+  - id: U08
+    category: unanswerable
+    question: "For how many epochs was the Sparse Window Attention model trained?"
+    answerable: false
+    reference_answer: "Not stated in the paper."
+  - id: U09
+    category: unanswerable
+    question: "What is the maximum number of global tokens that Sparse Window Attention supports?"
+    answerable: false
+    reference_answer: "Not stated: the paper says 8 global tokens are used, not a maximum."
+  - id: U10
+    category: unanswerable
+    question: "At what time does the piano practice start?"
+    answerable: false
+    reference_answer: "Not stated: the notes only say Tuesday evenings."
+  - id: U11
+    category: unanswerable
+    question: "Which cipher suite does TLS use by default?"
+    answerable: false
+    reference_answer: "Not stated in the networking chapter."
+  - id: U12
+    category: unanswerable
+    question: "How much did the capstone project's cloud computing cost?"
+    answerable: false
+    reference_answer: "Not stated: the design document only mentions limited GPU time as a risk."
+
+  # ================================================================== conflict (10): documents disagree or one is outdated
+  - id: CF01
+    category: conflict
+    split: dev
+    question: "What is the standard rate limit of the Inventory Service API?"
+    reference_answer: "The documents disagree: version 1 (2024) says 100 requests per minute per API key, version 2 (2025, newer) says 200 requests per minute per client."
+    keypoints: [["100"], ["200"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["100", "200"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "The standard rate limit is 100 requests per minute per API key"}
+      - {doc: api_inventory_v2.md, quote: "The standard rate limit is 200 requests per minute per client"}
+  - id: CF02
+    category: conflict
+    split: dev
+    question: "How many items does an Inventory API list endpoint return per page by default?"
+    reference_answer: "Version 1 says 25, version 2 (newer) says 50."
+    keypoints: [["25"], ["50"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["25", "50"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "List endpoints return 25 items per page by default"}
+      - {doc: api_inventory_v2.md, quote: "List endpoints return 50 items per page by default"}
+  - id: CF03
+    category: conflict
+    question: "After how many seconds does the Inventory API server close a request?"
+    reference_answer: "Version 1 says 30 seconds, version 2 (newer) says 60 seconds."
+    keypoints: [["30"], ["60"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["30", "60"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "The server closes requests that take longer than 30 seconds"}
+      - {doc: api_inventory_v2.md, quote: "The server closes requests that take longer than 60 seconds"}
+  - id: CF04
+    category: conflict
+    question: "Which Python version does the official Inventory client require?"
+    reference_answer: "Version 1 documents Python 3.9 or newer, version 2 (newer) documents Python 3.11 or newer."
+    keypoints: [["3.9"], ["3.11"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["3.9", "3.11"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "The official Python client requires Python 3.9 or newer"}
+      - {doc: api_inventory_v2.md, quote: "The official Python client requires Python 3.11 or newer"}
+  - id: CF05
+    category: conflict
+    question: "What is the maximum page size for Inventory API list endpoints?"
+    reference_answer: "Version 1 says 100, version 2 (newer) says 200."
+    keypoints: [["100"], ["200"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["100", "200"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "The maximum page size is 100"}
+      - {doc: api_inventory_v2.md, quote: "The maximum page size is 200"}
+  - id: CF06
+    category: conflict
+    question: "How long do access credentials stay valid for the Inventory API?"
+    reference_answer: "Version 1 API keys expire after 12 months; version 2 (newer) bearer tokens expire after 60 minutes."
+    keypoints: [["12 months"], ["60 minutes"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["12 months", "60 minutes"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "Keys are issued per team and expire after 12 months"}
+      - {doc: api_inventory_v2.md, quote: "Tokens expire after 60 minutes and are refreshed with a refresh token"}
+  - id: CF07
+    category: conflict
+    question: "When is milestone M2 of the capstone project due?"
+    reference_answer: "The design document (March) says 25 April; the later meeting minutes moved it to 9 May."
+    keypoints: [["25 april"], ["9 may"]]
+    conflict: {docs: [capstone_design.md, capstone_meeting_minutes.docx], values: ["25 April", "9 May"], newer: capstone_meeting_minutes.docx}
+    spans:
+      - {doc: capstone_design.md, quote: "Milestone M2 is the first end-to-end demo and is due on 25 April"}
+      - {doc: capstone_meeting_minutes.docx, quote: "The deadline for milestone M2 was moved from 25 April to 9 May"}
+  - id: CF08
+    category: conflict
+    question: "What is the target unit test coverage of the capstone project?"
+    reference_answer: "The design document says 80 percent; the later minutes raised it to 85 percent."
+    keypoints: [["80"], ["85"]]
+    conflict: {docs: [capstone_design.md, capstone_meeting_minutes.docx], values: ["80", "85"], newer: capstone_meeting_minutes.docx}
+    spans:
+      - {doc: capstone_design.md, quote: "The target unit test coverage is 80 percent"}
+      - {doc: capstone_meeting_minutes.docx, quote: "The unit test coverage target was raised from 80 percent to 85 percent"}
+  - id: CF09
+    category: conflict
+    question: "What accuracy does the full attention baseline reach on LongDocQA?"
+    reference_answer: "The sparse attention paper reports 68.9 percent; the retrieval paper reports 68.2 percent in its reproduction."
+    keypoints: [["68.9"], ["68.2"]]
+    conflict: {docs: [paper_sparse_attention.pdf, paper_retrieval_lm.pdf], values: ["68.9", "68.2"]}
+    spans:
+      - {doc: paper_sparse_attention.pdf, page: 1, quote: "the full attention baseline reaches 68.9 percent"}
+      - {doc: paper_retrieval_lm.pdf, page: 1, quote: "the full attention baseline reaches 68.2 percent in our reproduction"}
+  - id: CF10
+    category: conflict
+    question: "Which authentication method does the Inventory API use?"
+    reference_answer: "Version 1 uses API keys; version 2 (newer) uses OAuth 2 bearer tokens instead."
+    keypoints: [["api key"], ["bearer", "oauth"]]
+    conflict: {docs: [api_inventory_v1.md, api_inventory_v2.md], values: ["api key", "bearer"], newer: api_inventory_v2.md}
+    spans:
+      - {doc: api_inventory_v1.md, quote: "Clients authenticate with an API key sent in the X-Api-Key header"}
+      - {doc: api_inventory_v2.md, quote: "Version 2 uses OAuth 2 bearer tokens instead of API keys"}

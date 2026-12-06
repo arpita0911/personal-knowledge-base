@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local configuration (templates env.example and config.toml.example are tracked)
+.env
+config.toml
+
+# Application data: databases, uploaded files, vector index, evaluation runs, MLflow, caches
+data/
+logs/
+mlruns/
+*.db
+*.sqlite3
+
+# Model weights and caches
+.cache/
+huggingface/
+*.gguf
+*.safetensors
+*.bin
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Never ship documents or archives made from them
+*.zip

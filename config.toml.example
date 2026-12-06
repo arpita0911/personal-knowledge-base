@@ -1,0 +1,13 @@
+# Optional alternative to environment variables. Copy to "config.toml" (same folder as this file) and uncomment what you need.
+# Precedence: real environment variables > .env > config.toml > built-in defaults.
+# Keys are the lower-case attribute names; see docs/configuration.md for every setting.
+
+# llm_model = "qwen3:8b"
+# embedding_model = "BAAI/bge-small-en-v1.5"
+# embedding_device = "cpu"
+# reranker_backend = "none"      # skip the reranker on a very small machine (configurations A2/A3 then fall back to A1 ordering)
+# chunk_chars = 900
+# final_top_k = 6
+# arm = "A3"
+# max_upload_mb = 50
+# data_dir = "data"

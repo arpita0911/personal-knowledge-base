@@ -1,0 +1,142 @@
+/* Design tokens. Light is the default (daylight reading); dark is a deep-plum variant. Contrast of every text pair was checked >= 4.5:1. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #fbf6ee;
+  --surface: #fffdf8;
+  --surface-2: #f6ecdd;
+  --surface-3: #efe2cf;
+  --line: #e9ddcc;
+  --line-strong: #d8c7b0;
+  --rule: rgba(59, 42, 61, 0.07);
+
+  --ink: #3b2a3d;
+  --ink-2: #5e4e62;
+  --ink-3: #76667b;
+
+  --blush: #f7dce1;
+  --blush-2: #efbfca;
+  --rose: #a94a66;
+  --rose-hover: #913b56;
+  --rose-ink: #7e2f49;
+  --mauve: #8d6a91;
+  --lav: #e8e1f6;
+  --lav-ink: #4c3a78;
+  --on-rose: #ffffff;
+
+  --ok-bg: #e1efe4;
+  --ok-ink: #2b5a3c;
+  --warn-bg: #fbefd0;
+  --warn-ink: #6b4608;
+  --bad-bg: #f9dede;
+  --bad-ink: #8a2b2b;
+  --conflict-bg: #e8e1f6;
+  --conflict-ink: #4c3a78;
+  --busy-bg: #fbe3e8;
+  --busy-ink: #7e2f49;
+
+  --side-bg: #3a2b3e;
+  --side-ink: #f4e8ea;
+  --side-muted: #bba8c2;
+  --side-line: rgba(244, 232, 234, 0.14);
+  --side-active: #53405a;
+
+  --mark: #f9d9a8;
+  --focus: #8d6a91;
+  --selection: #efbfca;
+
+  --shadow-sm: 0 1px 2px rgba(59, 42, 61, 0.06), 0 2px 6px rgba(59, 42, 61, 0.05);
+  --shadow-md: 0 2px 4px rgba(59, 42, 61, 0.06), 0 10px 24px rgba(59, 42, 61, 0.09);
+
+  /* pixel-art palette (see src/pixel/sprites.ts) */
+  --px-ink: #3b2a3d;
+  --px-fur: #f4d9c8;
+  --px-shade: #e3bba6;
+  --px-blush: #e7a9b5;
+  --px-pink: #f2c9d0;
+  --px-rose: #b5566f;
+  --px-lav: #cbbfe3;
+  --px-mauve: #8d6a91;
+  --px-paper: #fffdf8;
+  --px-sage: #7fa58a;
+  --px-sage-deep: #5c8467;
+  --px-gold: #e3b04b;
+  --px-white: #ffffff;
+
+  /* file-type spines */
+  --spine-pdf: #a94a66;
+  --spine-pdf-ink: #fff7f2;
+  --spine-docx: #6a5694;
+  --spine-docx-ink: #ffffff;
+  --spine-md: #4f7c5e;
+  --spine-md-ink: #ffffff;
+  --spine-txt: #e6b450;
+  --spine-txt-ink: #3b2a3d;
+
+  --font-head: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-body: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+
+  --radius: 8px;
+  --radius-sm: 5px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #1d1620;
+  --surface: #271e2b;
+  --surface-2: #2f2534;
+  --surface-3: #392d3f;
+  --line: #3e3345;
+  --line-strong: #54465c;
+  --rule: rgba(243, 233, 238, 0.06);
+
+  --ink: #f3e9ee;
+  --ink-2: #cdbdd2;
+  --ink-3: #a593ac;
+
+  --blush: #43232f;
+  --blush-2: #6a3446;
+  --rose: #e58aa3;
+  --rose-hover: #f09db3;
+  --rose-ink: #f4c0cd;
+  --mauve: #b99abd;
+  --lav: #33294f;
+  --lav-ink: #d5c8f2;
+  --on-rose: #2a1b22;
+
+  --ok-bg: #25382c;
+  --ok-ink: #bfe3c9;
+  --warn-bg: #3c3018;
+  --warn-ink: #f2d9a0;
+  --bad-bg: #46242a;
+  --bad-ink: #f5b5b5;
+  --conflict-bg: #33294f;
+  --conflict-ink: #d5c8f2;
+  --busy-bg: #43232f;
+  --busy-ink: #f4c0cd;
+
+  --side-bg: #150f18;
+  --side-ink: #f3e9ee;
+  --side-muted: #a593ac;
+  --side-line: rgba(243, 233, 238, 0.12);
+  --side-active: #33283a;
+
+  --mark: #6a5230;
+  --focus: #b99abd;
+  --selection: #6a3446;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.35);
+
+  --px-ink: #eadbe6;
+  --px-paper: #f3ebf0;
+
+  --spine-pdf: #c0627c;
+  --spine-docx: #8672b8;
+  --spine-md: #5f9070;
+  --spine-txt: #d9a843;
+}

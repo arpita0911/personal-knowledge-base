@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1886" height="2018" viewBox="0 0 1886 2018">
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="45" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#19283d">Marginalia: add documents, ask with evidence checks, evaluate separately</text>
+<text x="28" y="64" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Everything runs locally. Orange steps are this project&#x27;s own code (checks and lifecycle); blue steps call a local model. Written from the code; not yet run with real models.</text>
+<rect x="28" y="82" width="290" height="1788" rx="0" fill="#fafafa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="28" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="86.0078125" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">You (browser / terminal)</text>
+<rect x="336" y="82" width="290" height="1788" rx="0" fill="#f5f7fa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="336" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="402.0" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">FastAPI app + services</text>
+<rect x="644" y="82" width="290" height="1788" rx="0" fill="#fafafa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="644" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="729.5" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">Ingestion worker</text>
+<rect x="952" y="82" width="290" height="1788" rx="0" fill="#f5f7fa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="952" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="1010.0" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">SQLite · ChromaDB · files</text>
+<rect x="1260" y="82" width="290" height="1788" rx="0" fill="#fafafa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="1260" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="1359.5" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">Local models</text>
+<rect x="1568" y="82" width="290" height="1788" rx="0" fill="#f5f7fa" stroke="#e5e8ed" stroke-width="1.4"/>
+<rect x="1568" y="82" width="290" height="32" rx="0" fill="#e4e7eb" stroke="none" stroke-width="1.4"/>
+<text x="1628.5" y="104" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#19283d">Evaluation harness (CLI)</text>
+<polyline points="28,122 1858,122" fill="none" stroke="#c6ccd6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="40" y="113" width="223.0" height="20" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="48" y="127" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#637086">A · Add, replace or re-index a document</text>
+<polyline points="28,716 1858,716" fill="none" stroke="#c6ccd6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="40" y="707" width="271.0" height="20" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="48" y="721" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#637086">B · Ask a question (configuration A3, the default)</text>
+<polyline points="28,1376 1858,1376" fill="none" stroke="#c6ccd6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="40" y="1367" width="315.0" height="20" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="48" y="1381" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#637086">C · Evaluate (command line; the app only displays results)</text>
+<polyline points="304,192.0 350,192.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="350,192.0 341,196.0 341,188.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="612,192.0 966,192.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="966,192.0 957,196.0 957,188.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="481.0,242 481,340 658,340.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="658,340.0 649,344.0 649,336.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="920,340.0 1274,340.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1274,340.0 1265,344.0 1265,336.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1405.0,390 1405,500 1228,500.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1228,500.0 1237,496.0 1237,504.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="966,500.0 920,500.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="920,500.0 929,496.0 929,504.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="658,500.0 612,500.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="612,500.0 621,496.0 621,504.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="350,500.0 304,500.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="304,500.0 313,496.0 313,504.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="789.0,560 789.0,600" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="789.0,600 785.0,591 793.0,591" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="658,650.0 173,650 173.0,550" fill="none" stroke="#596575" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polygon points="173.0,550 177.0,559 169.0,559" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="304,810.0 350,810.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="350,810.0 341,814.0 341,806.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="612,810.0 966,810.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="966,810.0 957,814.0 957,806.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1228,810.0 1274,810.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1274,810.0 1265,814.0 1265,806.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1405.0,860 1405,960 612,960.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="612,960.0 621,956.0 621,964.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="481.0,1010 481.0,1050" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="481.0,1050 477.0,1041 485.0,1041" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="350,1110.0 304,1110.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="304,1110.0 313,1106.0 313,1114.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="612,1110.0 1274,1110.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1274,1110.0 1265,1114.0 1265,1106.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1405.0,1160 1405,1204 481,1204 481.0,1230" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="481.0,1230 477.0,1221 485.0,1221" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="350,1280.0 304,1280.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="304,1280.0 313,1276.0 313,1284.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="612,1280.0 966,1280.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="966,1280.0 957,1284.0 957,1276.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="304,1470.0 1582,1470.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1582,1470.0 1573,1474.0 1573,1466.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1713.0,1520 1713.0,1570" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1713.0,1570 1709.0,1561 1717.0,1561" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1582,1620.0 1228,1620.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="1228,1620.0 1237,1616.0 1237,1624.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="1097.0,1670 1097,1790 612,1790.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="612,1790.0 621,1786.0 621,1794.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<polyline points="350,1790.0 304,1790.0" fill="none" stroke="#596575" stroke-width="1.4"/>
+<polygon points="304,1790.0 313,1786.0 313,1794.0" fill="#596575" stroke="none" stroke-width="1.4"/>
+<rect x="42" y="142" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="168" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">1 · Add a document</text>
+<text x="54" y="185" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">PDF, DOCX, TXT or Markdown</text>
+<text x="54" y="202" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Library page, drop box or Replace</text>
+<rect x="350" y="142" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="362" y="168" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">2 · Register the upload</text>
+<text x="362" y="185" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Check type and size, hash the bytes</text>
+<text x="362" y="202" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Same bytes again → 409, nothing indexed</text>
+<text x="362" y="219" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">twice</text>
+<rect x="966" y="142" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="978" y="168" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">SQLite + data/files</text>
+<text x="978" y="185" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · document and version (queued)</text>
+<text x="978" y="202" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · stored original</text>
+<rect x="658" y="290" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="670" y="316" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">3 · Extract, clean, chunk</text>
+<text x="670" y="333" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">PDF per page, DOCX headings, MD, TXT</text>
+<text x="670" y="350" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Sentence-aware passages with offsets</text>
+<rect x="1274" y="290" width="262" height="100" rx="6" fill="#eff3ff" stroke="#536dfe" stroke-width="1.4"/>
+<text x="1286" y="316" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">4 · Embed the passages</text>
+<text x="1286" y="333" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Sentence Transformers, runs locally</text>
+<text x="1286" y="350" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Embedding model named in .env</text>
+<rect x="966" y="450" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="978" y="476" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">5 · Swap versions atomically</text>
+<text x="978" y="493" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">One SQLite transaction: new passages in, old</text>
+<text x="978" y="510" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">out; full-text rows follow by trigger</text>
+<text x="978" y="527" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · vectors to ChromaDB first</text>
+<polygon points="789.0,440 920,500.0 789.0,560 658,500.0" fill="#f4efff" stroke="#9370ef" stroke-width="1.4"/>
+<text x="747.0" y="504.5" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Indexed OK?</text>
+<rect x="350" y="450" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="362" y="476" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">6 · Mark shelved</text>
+<text x="362" y="493" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Old version&#x27;s vectors and stored file removed</text>
+<text x="362" y="510" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">after the swap</text>
+<rect x="42" y="450" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="476" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">7 · See the result</text>
+<text x="54" y="493" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Library polls while busy</text>
+<text x="54" y="510" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Shelved, or Failed with the reason and Try</text>
+<text x="54" y="527" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">again</text>
+<rect x="658" y="600" width="262" height="100" rx="6" fill="#fffbe1" stroke="#c99d00" stroke-width="1.4"/>
+<text x="670" y="626" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Mark failed</text>
+<text x="670" y="643" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Roll back new vectors and passages</text>
+<text x="670" y="660" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Previous version stays searchable</text>
+<rect x="42" y="760" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="786" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">8 · Ask a question</text>
+<text x="54" y="803" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Optionally limited to a shelf</text>
+<text x="54" y="820" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Enter to ask</text>
+<rect x="350" y="760" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="362" y="786" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">9 · Retrieve candidates</text>
+<text x="362" y="803" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Dense and full-text (BM25) search</text>
+<text x="362" y="820" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Fused by reciprocal rank</text>
+<rect x="966" y="760" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="978" y="786" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">SQLite FTS5 + ChromaDB</text>
+<text x="978" y="803" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">reads · text hits and vector hits</text>
+<text x="978" y="820" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">hydrated from active passages only</text>
+<rect x="1274" y="760" width="262" height="100" rx="6" fill="#eff3ff" stroke="#536dfe" stroke-width="1.4"/>
+<text x="1286" y="786" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Rerank the candidates</text>
+<text x="1286" y="803" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Cross-encoder scores the top 20; best six</text>
+<text x="1286" y="820" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">kept</text>
+<text x="1286" y="837" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Query is embedded here for vector search</text>
+<rect x="350" y="910" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="362" y="936" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">10 · Assess the evidence</text>
+<text x="362" y="953" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Relevance, term coverage, margin</text>
+<text x="362" y="970" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Thresholds fitted on the dev questions</text>
+<polygon points="481.0,1050 612,1110.0 481.0,1170 350,1110.0" fill="#f4efff" stroke="#9370ef" stroke-width="1.4"/>
+<text x="421.5" y="1114.5" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Enough evidence?</text>
+<rect x="42" y="1060" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="1086" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Not enough evidence</text>
+<text x="54" y="1103" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Amber banner with the reasons</text>
+<text x="54" y="1120" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">No model call was made</text>
+<rect x="1274" y="1060" width="262" height="100" rx="6" fill="#eff3ff" stroke="#536dfe" stroke-width="1.4"/>
+<text x="1286" y="1086" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">11 · Generate the answer</text>
+<text x="1286" y="1103" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Qwen via Ollama, JSON with [S#] markers</text>
+<text x="1286" y="1120" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">status: answered, insufficient or conflict</text>
+<rect x="350" y="1230" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="362" y="1256" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">12 · Verify the citations</text>
+<text x="362" y="1273" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Drop unsupported or uncited claims</text>
+<text x="362" y="1290" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Conflict needs two documents; rebuild</text>
+<text x="362" y="1307" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">sources</text>
+<rect x="42" y="1230" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="1256" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">13 · Read the answer</text>
+<text x="54" y="1273" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Citation chips open the passage</text>
+<text x="54" y="1290" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Answer, Conflict or Not enough evidence</text>
+<rect x="966" y="1230" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="978" y="1256" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">SQLite history</text>
+<text x="978" y="1273" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · question, answer, citations</text>
+<rect x="42" y="1420" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="1446" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">14 · Run the harness</text>
+<text x="54" y="1463" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">pkb eval ingest · calibrate · run</text>
+<text x="54" y="1480" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">On the target PC, not in the app</text>
+<rect x="1582" y="1420" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="1594" y="1446" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">15 · Run arms A0 to A3</text>
+<text x="1594" y="1463" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Same questions, model, documents</text>
+<text x="1594" y="1480" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Own library: data/eval_library</text>
+<rect x="1582" y="1570" width="262" height="100" rx="6" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="1594" y="1596" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">16 · Score each arm</text>
+<text x="1594" y="1613" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Recall, MRR, nDCG, correctness, citations,</text>
+<text x="1594" y="1630" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">abstention, conflicts, latency</text>
+<rect x="966" y="1570" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="978" y="1596" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">eval_runs + MLflow</text>
+<text x="978" y="1613" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · summary.json, results.jsonl</text>
+<text x="978" y="1630" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">writes · MLflow parameters and metrics</text>
+<rect x="350" y="1740" width="262" height="100" rx="6" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="362" y="1766" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">Experiments page</text>
+<text x="362" y="1783" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">reads · GET /api/evaluation/runs</text>
+<text x="362" y="1800" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Read-only; never starts a run</text>
+<rect x="42" y="1740" width="262" height="100" rx="6" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="54" y="1766" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#19283d">17 · Compare configurations</text>
+<text x="54" y="1783" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#637086">Bars, intervals, per-type table</text>
+<rect x="739.5" y="177" width="85.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="744.5" y="191" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">writes (queued)</text>
+<rect x="404.0" y="288" width="154.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="409.0" y="302" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">background job, one at a time</text>
+<rect x="1061.5" y="325" width="77.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1066.5" y="339" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">passage texts</text>
+<rect x="1332.5" y="475" width="45.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1337.5" y="489" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">vectors</text>
+<rect x="622.0" y="475" width="26.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="627.0" y="489" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">yes</text>
+<rect x="798.0" y="579" width="22.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="803.0" y="593" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">no</text>
+<rect x="335.0" y="625" width="122.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="340.0" y="639" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Failed card + Try again</text>
+<rect x="753.5" y="785" width="37.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="758.5" y="799" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">reads</text>
+<rect x="1259.5" y="935" width="91.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1264.5" y="949" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">ranked passages</text>
+<rect x="316.0" y="1085" width="22.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="321.0" y="1099" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">no</text>
+<rect x="826.0" y="1085" width="172.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="831.0" y="1099" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">yes (or weak: say what is missing)</text>
+<rect x="1188.5" y="1179" width="133.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1193.5" y="1193" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">answer with [S#] markers</text>
+<rect x="770.5" y="1255" width="37.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="775.5" y="1269" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">saves</text>
+<rect x="766.0" y="1445" width="76.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="771.0" y="1459" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">starts the run</text>
+<rect x="1532.0" y="1595" width="40.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1537.0" y="1609" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">writes</text>
+<rect x="999.0" y="1765" width="56.0" height="19" rx="2" fill="white" stroke="#e5e8ed" stroke-width="1.4"/>
+<text x="1004.0" y="1779" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">read-only</text>
+<rect x="28" y="1886" width="1830" height="118" rx="6" fill="white" stroke="#dbe0e7" stroke-width="1.4"/>
+<text x="42" y="1910" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#19283d">Key</text>
+<rect x="42" y="1923" width="20" height="15" rx="3" fill="#edfdf4" stroke="#36a36f" stroke-width="1.4"/>
+<text x="70" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">User / tester</text>
+<rect x="152.0" y="1923" width="20" height="15" rx="3" fill="#fff8e7" stroke="#ef920c" stroke-width="1.4"/>
+<text x="180.0" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">New tool</text>
+<rect x="244.0" y="1923" width="20" height="15" rx="3" fill="#ffffff" stroke="#8792a2" stroke-width="1.4"/>
+<text x="272.0" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Existing tool</text>
+<rect x="352.0" y="1923" width="20" height="15" rx="3" fill="#eff3ff" stroke="#536dfe" stroke-width="1.4"/>
+<text x="380.0" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Agent step</text>
+<rect x="453.0" y="1923" width="20" height="15" rx="3" fill="#f4efff" stroke="#9370ef" stroke-width="1.4"/>
+<text x="481.0" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Decision</text>
+<rect x="543.0" y="1923" width="20" height="15" rx="3" fill="#fffbe1" stroke="#c99d00" stroke-width="1.4"/>
+<text x="571.0" y="1935" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Needs human</text>
+<text x="42" y="1997" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#637086">Solid arrow = next step / handoff. Dashed arrow = retry / clarification. Colors also have text labels.</text>
+</svg>

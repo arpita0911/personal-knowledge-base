@@ -1,0 +1,19 @@
+# Optimization Notes (Week 1)
+
+## Gradient descent
+Gradient descent minimises a loss function by repeatedly moving the parameters in the direction of the negative gradient. Each update multiplies the gradient by the learning rate. In these notes the default learning rate is 0.01 for plain gradient descent and 0.001 for Adam.
+
+## Batch size
+Mini-batch training averages the gradient over a batch of examples. The default batch size in the course labs is 64. Larger batches give smoother gradients but need more memory.
+
+## Momentum
+Momentum keeps a moving average of past gradients and adds it to the current update. A momentum coefficient of 0.9 is typical. Momentum helps the optimiser move through narrow valleys and damps oscillations.
+
+## Adam
+Adam combines momentum with a per-parameter adaptive step size. Its default hyperparameters are beta1 of 0.9, beta2 of 0.999 and epsilon of 1e-8. Adam usually converges faster than plain gradient descent but can generalise slightly worse on some image tasks.
+
+## Learning rate schedules
+A schedule changes the learning rate during training. Cosine decay lowers the learning rate smoothly from its initial value to zero. A warmup phase of 500 steps raises the learning rate linearly from zero at the start of training. Step decay multiplies the learning rate by 0.1 every 30 epochs.
+
+## Gradient clipping
+Gradient clipping rescales the gradient when its norm exceeds a threshold. The labs clip the gradient norm at 1.0 to avoid exploding gradients in recurrent networks.

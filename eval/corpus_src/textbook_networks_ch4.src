@@ -1,0 +1,16 @@
+# Chapter 4: Transport and Application Protocols
+
+## TCP and UDP
+TCP provides reliable, ordered delivery of a byte stream. UDP provides unreliable datagram delivery with lower overhead. DNS queries usually use UDP on port 53.
+
+## TCP connection setup
+A TCP connection is opened with a three-way handshake. The client sends SYN, the server answers with SYN-ACK, and the client completes the handshake with ACK.
+
+## DNS records
+An A record maps a name to an IPv4 address. An AAAA record maps a name to an IPv6 address. A CNAME record makes one name an alias for another name. An MX record names the mail server for a domain.
+
+## HTTP status codes
+Status codes in the 2xx range indicate success, 3xx redirection, 4xx client errors and 5xx server errors. The code 404 means that the resource was not found and the code 503 means that the service is unavailable.
+
+## TLS
+TLS provides encryption and authentication on top of TCP. During the TLS handshake the server presents a certificate that the client verifies against trusted certificate authorities.

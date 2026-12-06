@@ -1,0 +1,16 @@
+# Inventory Service Runbook
+
+## Severity levels
+SEV1 means a full outage of the Inventory Service. The on-call engineer must respond to a SEV1 page within 15 minutes. SEV2 means a degraded service and requires a response within 1 hour.
+
+## On-call rotation
+The on-call rotation changes every Monday at 09:00 UTC. The primary and the secondary engineer are both paged for SEV1 incidents.
+
+## Failed jobs
+Background jobs are retried up to 5 times with exponential backoff. After the fifth failed attempt the job is moved to the dead-letter queue and an alert is raised.
+
+## Backups
+The database is backed up every night at 02:00 UTC. Backups are kept for 30 days. A restore test is performed once a month.
+
+## Restoring the database
+To restore, stop the writers, restore the latest backup into a new instance, replay the write-ahead log and then switch the connection string.

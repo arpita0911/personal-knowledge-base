@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-knowledge-base"
+version = "0.1.0"
+description = "Personal knowledge base with evidence-aware RAG: hybrid retrieval, reranking, evidence assessment, citation verification and an evaluation harness"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "chromadb>=0.5",
+    "sentence-transformers>=3.0",
+    "mlflow>=2.14",
+    "psutil>=5.9",
+]
+
+[project.scripts]
+pkb = "pkb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP007", "UP037", "I001", "UP035", "UP017", "B905"]

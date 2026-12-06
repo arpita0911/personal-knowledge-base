@@ -1,0 +1,22 @@
+# Inventory Service API v2
+
+## Overview
+Version 2 of the Inventory Service API is served under the path /v2 and replaces version 1. All responses are JSON.
+
+## Authentication
+Version 2 uses OAuth 2 bearer tokens instead of API keys. Tokens expire after 60 minutes and are refreshed with a refresh token.
+
+## Rate limits
+The standard rate limit is 200 requests per minute per client. Requests above the limit receive HTTP status 429 together with a Retry-After header.
+
+## Pagination
+List endpoints return 50 items per page by default. The maximum page size is 200. Pagination uses opaque cursors instead of page numbers.
+
+## Timeouts
+The server closes requests that take longer than 60 seconds.
+
+## Client library
+The official Python client requires Python 3.11 or newer.
+
+## Deprecation
+Version 1 will be switched off on 1 January 2026.

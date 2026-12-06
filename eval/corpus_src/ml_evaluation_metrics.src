@@ -1,0 +1,19 @@
+# Evaluation Metrics
+
+## Precision and recall
+Precision is the fraction of predicted positives that are truly positive. Recall is the fraction of truly positive examples that the model finds. The F1 score is the harmonic mean of precision and recall.
+
+## Accuracy and class imbalance
+Accuracy is the share of all predictions that are correct. On imbalanced data accuracy can be misleading, because a model that always predicts the majority class still scores highly.
+
+## ROC curve and AUC
+The ROC curve plots the true positive rate against the false positive rate as the decision threshold varies. The area under the curve, called AUC, equals 0.5 for random guessing and 1.0 for a perfect ranking.
+
+## Averaging across classes
+Macro averaging computes the metric for each class and then takes the unweighted mean. Micro averaging pools all predictions before computing the metric, so frequent classes dominate.
+
+## Cross-validation
+In k-fold cross-validation the data is split into k parts and each part is used once as validation data. The labs use 5 folds. Stratified splitting keeps the class proportions equal in every fold.
+
+## Confusion matrix
+A confusion matrix counts true positives, false positives, true negatives and false negatives for each class.

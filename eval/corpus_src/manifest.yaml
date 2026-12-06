@@ -1,0 +1,18 @@
+# Synthetic evaluation corpus. Every document is ORIGINAL, FICTIONAL text written for this project (no real papers, products or
+# people). `python -m pkb eval build-corpus` renders each source into the named format under data/eval_corpus/.
+# Dates are the document dates shown to the model (they matter for the outdated/conflicting-information questions).
+documents:
+  - {file: ml_optimization.md, format: md, source: ml_optimization.src, title: "Optimization Notes (Week 1)", doc_date: "2025-02-10", tags: [ml, notes]}
+  - {file: ml_regularization.txt, format: txt, source: ml_regularization.src, title: "Regularization Notes (Week 2)", doc_date: "2025-02-17", tags: [ml, notes]}
+  - {file: ml_evaluation_metrics.docx, format: docx, source: ml_evaluation_metrics.src, title: "Evaluation Metrics", doc_date: "2025-03-03", tags: [ml, notes]}
+  - {file: db_fundamentals.md, format: md, source: db_fundamentals.src, title: "Database Fundamentals", doc_date: "2024-11-05", tags: [databases]}
+  - {file: db_scaling.pdf, format: pdf, source: db_scaling.src, title: "Scaling Relational Databases", doc_date: "2025-01-20", tags: [databases]}
+  - {file: paper_sparse_attention.pdf, format: pdf, source: paper_sparse_attention.src, title: "Sparse Window Attention for Long Documents", doc_date: "2025-04-02", tags: [paper]}
+  - {file: paper_retrieval_lm.pdf, format: pdf, source: paper_retrieval_lm.src, title: "Retrieval-Enhanced Language Models for Long Documents", doc_date: "2025-04-20", tags: [paper]}
+  - {file: api_inventory_v1.md, format: md, source: api_inventory_v1.src, title: "Inventory Service API v1", doc_date: "2024-03-01", tags: [docs, api]}
+  - {file: api_inventory_v2.md, format: md, source: api_inventory_v2.src, title: "Inventory Service API v2", doc_date: "2025-06-15", tags: [docs, api]}
+  - {file: inventory_runbook.docx, format: docx, source: inventory_runbook.src, title: "Inventory Service Runbook", doc_date: "2025-05-02", tags: [docs, ops]}
+  - {file: capstone_design.md, format: md, source: capstone_design.src, title: "Capstone Project Design Document", doc_date: "2025-03-12", tags: [project]}
+  - {file: capstone_meeting_minutes.docx, format: docx, source: capstone_meeting_minutes.src, title: "Capstone Meeting Minutes", doc_date: "2025-04-08", tags: [project]}
+  - {file: textbook_networks_ch4.txt, format: txt, source: textbook_networks_ch4.src, title: "Chapter 4: Transport and Application Protocols", doc_date: "2024-10-01", tags: [textbook]}
+  - {file: personal_notes_misc.md, format: md, source: personal_notes_misc.src, title: "Personal Notes", doc_date: "2025-05-20", tags: [personal]}

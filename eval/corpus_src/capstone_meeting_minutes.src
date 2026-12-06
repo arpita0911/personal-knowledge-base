@@ -1,0 +1,13 @@
+# Capstone Meeting Minutes
+
+## Meeting of 8 April
+Attendees were Priya, Marcus, Elena and Tomas. The team reviewed progress on milestone M1 and agreed that ingestion is complete.
+
+## Decisions
+The deadline for milestone M2 was moved from 25 April to 9 May because the evaluation data is not ready. The unit test coverage target was raised from 80 percent to 85 percent. Tomas will set up continuous integration by 15 April.
+
+## Action items
+Elena will label 70 evaluation questions by 18 April. Marcus will build the upload screen by 22 April. Priya will add reranking to the backend by 25 April.
+
+## Open questions
+The team has not yet decided whether to deploy on a university server or a rented cloud machine.

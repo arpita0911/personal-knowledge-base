@@ -1,0 +1,19 @@
+# Regularization Notes (Week 2)
+
+## Overfitting
+A model overfits when it fits noise in the training set and performs worse on unseen data. The gap between training loss and validation loss is the usual warning sign.
+
+## L1 and L2 penalties
+L2 regularization adds the squared norm of the weights to the loss and shrinks all weights smoothly. L1 regularization adds the absolute values of the weights and drives many weights exactly to zero, which makes the model sparse. The default weight decay in the labs is 0.01.
+
+## Dropout
+Dropout randomly sets a fraction of activations to zero during training. The labs use a dropout rate of 0.5 for fully connected layers and 0.1 for attention layers. Dropout is switched off at inference time.
+
+## Early stopping
+Early stopping halts training when the validation loss has not improved for a number of epochs. The patience used in the labs is 5 epochs. The weights from the best epoch are restored afterwards.
+
+## Label smoothing
+Label smoothing replaces hard one-hot targets with softened targets. A smoothing value of 0.1 is common for classification. It reduces overconfident predictions.
+
+## Data augmentation
+Data augmentation creates modified copies of training examples, such as flipped or cropped images. It acts as a regularizer because the model sees more varied inputs.

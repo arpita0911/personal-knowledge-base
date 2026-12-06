@@ -135,11 +135,13 @@ def test_weak_evidence_adds_a_qualification_instruction(library):
     assert not any("calibrated yet" in w for w in r["warnings"])
 
 
-def test_uncalibrated_thresholds_are_disclosed(library):
+def test_uncalibrated_thresholds_are_disclosed_in_the_assessment_not_as_a_warning(library):
     svc, _ = library()
     m = S(svc, Q, "0.01")
     svc.llm.queue.append(answer(f"The default learning rate is 0.01 {m}."))
-    assert any("not calibrated" in w for w in svc.qa.answer(Q, "A3")["warnings"])
+    r = svc.qa.answer(Q, "A3")
+    assert r["assessment"]["calibrated"] is False  # shown in the "how this answer was built" panel
+    assert not any("calibrate" in w for w in r["warnings"])  # calibrating on the synthetic benchmark corpus would not suit a personal library
 
 
 def test_llm_outage_still_returns_the_retrieved_evidence(library):
@@ -164,7 +166,8 @@ def test_arms_differ_only_in_the_components_under_test(library):
     svc, _ = library(*[answer("The default is 0.01 [S1].")] * 4)
     svc.qa._thresholds = lambda: Thresholds(t_low=0.0, t_high=0.0, c_low=0.0, c_high=0.0, calibrated=True)  # never "weak": same prompt for all arms
     runs = {arm: svc.qa.answer(Q, arm, record=False) for arm in ("A0", "A1", "A2", "A3")}
-    assert runs["A0"]["retrieval"] == {"mode": "dense", "reranked": False, "candidates": runs["A0"]["retrieval"]["candidates"], "dropped_obsolete": 0}
+    a0 = runs["A0"]["retrieval"]
+    assert a0["mode"] == "dense" and not a0["reranked"] and a0["dropped_obsolete"] == 0 and a0["named_documents"] == []
     assert "retrieve_sparse" not in runs["A0"]["timings_ms"] and "retrieve_sparse" in runs["A1"]["timings_ms"]
     assert not runs["A1"]["retrieval"]["reranked"] and runs["A2"]["retrieval"]["reranked"] and runs["A3"]["retrieval"]["reranked"]
     assert runs["A2"]["assessment"] is None and runs["A3"]["assessment"] is not None

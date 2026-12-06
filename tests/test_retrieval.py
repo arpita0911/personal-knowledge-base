@@ -217,3 +217,59 @@ def test_sentence_transformer_backends_fail_politely_when_missing():
             SentenceTransformerEmbedder("any/model").embed_query("x")
         with pytest.raises(EmbeddingError, match="not installed"):
             CrossEncoderReranker("any/model").score("q", ["p"])
+
+
+# ---- file names and an unconvinced reranker ----------------------------------------------------------------------------------------
+def test_a_question_that_names_a_document_retrieves_that_document(make_services):
+    svc = make_services()
+    ingest_text(svc, "class 12th marksheet.txt", "Roll number 1234. Physics 85 Chemistry 90 Mathematics 95. Result: pass with distinction.")
+    for i in range(6):  # lots of unrelated text that matches the question's other words better
+        ingest_text(svc, f"notes {i}.txt", f"Notes {i}: how much did the team score in the match about topic {i}? Score {i} points in class.")
+    res = svc.retriever.retrieve("how much did i score in class 12", mode="hybrid", final_k=4)
+    assert "class 12th marksheet.txt" in {p.document_name for p in res.passages}
+    assert [svc.db.get_document(d)["name"] for d in res.named_documents] == ["class 12th marksheet.txt"]
+
+
+def test_two_documents_named_in_one_question_both_appear(make_services):
+    svc = make_services()
+    ingest_text(svc, "Alex 2024 Resume.txt", "Alex. Skills: Python and SQL. Education: BSc.")
+    ingest_text(svc, "Alex 2026 Resume.txt", "Alex. Skills: Python, SQL and Rust. Education: BSc and MSc. Projects: compiler.")
+    ingest_text(svc, "pasta.txt", COOKING)
+    res = svc.retriever.retrieve("is my 2026 resume better than my 2024 resume", mode="hybrid", final_k=4)
+    assert {"Alex 2024 Resume.txt", "Alex 2026 Resume.txt"} <= {p.document_name for p in res.passages}
+
+
+def test_an_unrelated_single_word_does_not_count_as_naming_a_document(make_services):
+    svc = make_services()
+    ingest_text(svc, "Alex 2024 Resume.txt", "Alex. Skills: Python and SQL.")
+    assert svc.retriever.retrieve("what is my best skill", mode="hybrid").named_documents == []
+
+
+def test_dense_mode_ignores_file_names(make_services):
+    svc = make_services()
+    ingest_text(svc, "class 12th marksheet.txt", "Physics 85 Chemistry 90.")
+    assert svc.retriever.retrieve("class 12", mode="dense").named_documents == []
+
+
+def test_reranker_that_finds_nothing_does_not_scramble_the_hybrid_order(make_services):
+    class Unconvinced:
+        name = "unconvinced"
+
+        def score(self, query, passages):  # noise-level probabilities, in reverse order of the passages
+            return [0.001 * (len(passages) - i) / len(passages) for i in range(len(passages))]
+
+    svc = make_services(reranker=Unconvinced())
+    ingest_text(svc, "optimization.md", LEARNING)
+    ingest_text(svc, "databases.md", DATABASES)
+    plain = svc.retriever.retrieve("learning rate", mode="hybrid", rerank=False)
+    res = svc.retriever.retrieve("learning rate", mode="hybrid", rerank=True)
+    assert not res.reranked and res.rerank_skipped
+    assert [p.chunk_id for p in res.passages] == [p.chunk_id for p in plain.passages]
+
+
+def test_file_names_with_underscores_and_hyphens_are_split_into_words(make_services):
+    svc = make_services()
+    ingest_text(svc, "Alex_2024_Resume.txt", "Alex. Skills: Python and SQL.")
+    ingest_text(svc, "my-2026-resume.txt", "Alex. Skills: Python, SQL and Rust.")
+    res = svc.retriever.retrieve("compare my 2024 resume and 2026 resume", mode="hybrid")
+    assert {svc.db.get_document(d)["name"] for d in res.named_documents} == {"Alex_2024_Resume.txt", "my-2026-resume.txt"}

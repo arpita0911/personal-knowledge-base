@@ -164,3 +164,23 @@ def test_thresholds_roundtrip_and_model_mismatch(tmp_path):
     assert not Thresholds.load(path).calibrated
     path.write_text(json.dumps({"t_low": 0.1}), encoding="utf-8")
     assert not Thresholds.load(path).calibrated
+
+
+# ---- sentences the model forgot to cite -------------------------------------------------------------------------------------
+def test_uncited_sentence_is_attached_to_the_passage_that_contains_it():
+    ps = [P(0, "Termination: either party may terminate with 60 days written notice.", name="contract.pdf"), P(1, "Monthly fee: 4,800 USD.", name="contract.pdf")]
+    v = verification.verify_answer("60 days", ps)
+    assert v.text == "60 days [1]" and v.stats["auto_cited"] == 1 and v.stats["uncited"] == 0 and v.removed == []
+    assert [c.chunk_id for c in v.citations] == [ps[0].chunk_id]
+
+
+def test_uncited_sentence_that_no_passage_supports_is_still_removed():
+    ps = [P(0, "Termination: either party may terminate with 60 days written notice.")]
+    v = verification.verify_answer("The notice period is 90 days.", ps)
+    assert v.text == "" and v.stats["uncited"] == 1 and v.stats["auto_cited"] == 0
+
+
+def test_auto_citation_is_off_when_not_enforcing():
+    ps = [P(0, "Termination: either party may terminate with 60 days written notice.")]
+    v = verification.verify_answer("60 days", ps, enforce=False)
+    assert v.stats["auto_cited"] == 0 and v.citations == []

@@ -56,6 +56,7 @@ class SentenceVerdict:
     status: str  # ok | neutral | uncited | unsupported
     support: dict[int, float] = field(default_factory=dict)
     union_support: float = 0.0
+    auto_cited: bool = False  # the model gave no marker; the passage that contains the sentence's words was attached instead
 
 
 @dataclass
@@ -90,7 +91,14 @@ def verify_answer(answer: str, passages: list[Passage], *, support_min: float = 
         claim_like = len(terms) >= MIN_CLAIM_TERMS or has_number or (bool(valid) and bool(terms - _META_STEMS))
         hedge_exempt = not valid and bool(_HEDGE.search(clean)) and not has_number and len(terms) <= HEDGE_MAX_TERMS
         claim = claim_like and not hedge_exempt
-        v = SentenceVerdict(index=i, text=sent, clean=clean, cited=valid, invalid=invalid, status="neutral")
+        auto = False
+        if claim and not raw and enforce and passages:
+            # Small models often forget the [S#] marker. If one retrieved passage contains the sentence's words (and every number),
+            # attach it: the sentence is then held to exactly the same support test as a cited one, and the passage is shown to the user.
+            best_n, best = max(((n, sentence_support(clean, p.text)) for n, p in enumerate(passages, start=1)), key=lambda t: t[1])
+            if best >= support_min:
+                valid, auto = [best_n], True
+        v = SentenceVerdict(index=i, text=sent, clean=clean, cited=valid, invalid=invalid, status="neutral", auto_cited=auto)
         if claim and not valid:
             v.status = "uncited"
         elif claim:
@@ -129,8 +137,9 @@ def verify_answer(answer: str, passages: list[Passage], *, support_min: float = 
     stats = {
         "sentences": len(verdicts), "claims": len(claims), "supported": sum(v.status == "ok" for v in verdicts),
         "uncited": sum(v.status == "uncited" for v in verdicts), "unsupported": sum(v.status == "unsupported" for v in verdicts),
-        "markers": sum(len(v.cited) + len(v.invalid) for v in verdicts),
+        "markers": sum(len(v.cited) + len(v.invalid) for v in verdicts if not v.auto_cited),
         "invalid_markers": sum(len(v.invalid) for v in verdicts), "removed": len(removed), "enforced": enforce,
+        "auto_cited": sum(v.auto_cited for v in verdicts),
         "version": VERIFIER_VERSION,
     }
     return Verification(text=" ".join(parts).strip(), citations=citations, verdicts=verdicts, stats=stats, removed=removed)

@@ -75,7 +75,8 @@ class QAService:
             passages = ret.passages
             res["timings_ms"].update({f"retrieve_{k}": v for k, v in ret.timings_ms.items()})
             res["timings_ms"]["retrieve"] = round(sum(ret.timings_ms.values()), 3)
-            res["retrieval"] = {"mode": spec.mode, "reranked": ret.reranked, "candidates": ret.candidates, "dropped_obsolete": ret.dropped_obsolete}
+            res["retrieval"] = {"mode": spec.mode, "reranked": ret.reranked, "candidates": ret.candidates, "dropped_obsolete": ret.dropped_obsolete,
+                                "rerank_skipped": ret.rerank_skipped, "named_documents": ret.named_documents}
 
             weak = False
             if spec.assess:
@@ -84,8 +85,6 @@ class QAService:
                 a = assessment.assess(question, passages, th)
                 res["assessment"] = a.to_dict()
                 res["timings_ms"]["assess"] = round((time.perf_counter() - t) * 1000, 3)
-                if not th.calibrated:
-                    res["warnings"].append("Evidence thresholds are not calibrated yet (run `python -m pkb eval calibrate`); defaults are in use.")
                 if a.verdict == "insufficient":
                     res.update(status="insufficient", answer=INSUFFICIENT_MESSAGE)
                     return self._finish(res, passages, t0, record)
@@ -128,6 +127,8 @@ class QAService:
             return
         res["answer"] = text if spec.verify else (text or gen.answer)
         res["status"] = "answered"
+        if spec.verify and ver.stats["auto_cited"]:
+            res["warnings"].append(f"{ver.stats['auto_cited']} sentence(s) had no citation from the model; the passage that contains their words was attached.")
         if spec.verify and ver.stats["removed"]:
             res["warnings"].append(f"{ver.stats['removed']} sentence(s) of the model's answer were removed because their citations did not support them.")
         if gen.status == "conflict":

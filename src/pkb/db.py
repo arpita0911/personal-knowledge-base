@@ -345,6 +345,25 @@ class Database:
         args.append(limit)
         return [(r["id"], float(r["score"])) for r in self._all(sql, args)]
 
+    def active_documents(self, document_ids: Sequence[str] | None = None) -> list[dict[str, Any]]:
+        """(id, name) of documents that have an active version, optionally limited to `document_ids`."""
+        sql, args = "SELECT id, name FROM documents WHERE active_version IS NOT NULL", []
+        if document_ids is not None:
+            if not document_ids:
+                return []
+            sql += f" AND id IN ({','.join('?' * len(document_ids))})"
+            args += list(document_ids)
+        return self._all(sql + " ORDER BY id", args)
+
+    def document_chunk_ids(self, document_ids: Sequence[str], per_doc: int = 3) -> dict[str, list[str]]:
+        """The first `per_doc` active chunk ids of each document, in reading order."""
+        out: dict[str, list[str]] = {}
+        for did in document_ids:
+            rows = self._all("""SELECT c.id FROM chunks c JOIN documents d ON d.id=c.document_id AND d.active_version=c.version
+                                WHERE c.document_id=? ORDER BY c.idx LIMIT ?""", (did, per_doc))
+            out[did] = [r["id"] for r in rows]
+        return out
+
     def searchable_document_ids(self, *, collection_ids: Sequence[str] | None = None, document_ids: Sequence[str] | None = None) -> list[str]:
         """Documents with an active version, optionally restricted by collection and/or explicit ids."""
         sql, args = "SELECT id FROM documents WHERE active_version IS NOT NULL", []

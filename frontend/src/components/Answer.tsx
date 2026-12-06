@@ -206,7 +206,7 @@ export function AnswerView({ r }: { r: QueryResponse }) {
           <div>
             <h2>{statusHeadline('insufficient')}</h2>
             <p>{r.answer || 'Your documents do not contain enough to answer this reliably, so I would rather not guess.'}</p>
-            {r.assessment?.reasons.length ? (
+            {r.assessment?.verdict === 'insufficient' && r.assessment.reasons.length ? (
               <ul className="reasons">
                 {r.assessment.reasons.map((x) => (
                   <li key={x}>{x}</li>
